@@ -10,4 +10,3 @@ export const TECHNOLOGY_BRANDS = {
 };
 
 export function technologyColor(name) { return TECHNOLOGY_BRANDS[name]?.[1] || 'var(--catalog-cyan)'; }
-

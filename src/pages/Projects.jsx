@@ -8,6 +8,8 @@ import { PROJECTS_DATA } from '../data/projectsData';
 import { GITHUB_PROFILE, relativeTime } from '../utils/github';
 import RecentProjects from '../components/projects/RecentProjects';
 import ProjectStatistics from '../components/projects/ProjectStatistics';
+import ProjectStatus from '../components/projects/ProjectStatus';
+import TechnologyLabel from '../components/projects/TechnologyLabel';
 import '../styles/ProjectsPage.css';
 
 const VIEWS = [['all', <LayoutGrid key="all" size={18} aria-hidden="true" />], ['recent', <Activity key="recent" size={18} aria-hidden="true" />], ['stats', <ChartNoAxesCombined key="stats" size={18} aria-hidden="true" />]];
@@ -121,10 +123,10 @@ export default function Projects() {
                             <img src={project.image} srcSet={[project.imageSmaller && `${project.imageSmaller} 360w`, project.imageSmall && `${project.imageSmall} 480w`, `${project.image} ${project.imageWidth}w`].filter(Boolean).join(', ')} sizes="(max-width: 650px) calc(100vw - 40px), (max-width: 1100px) calc((100vw - 80px) / 2), (max-width: 1440px) calc((100vw - 384px) / 2), 528px" width={project.imageWidth} height={project.imageHeight} alt={t('caseStudy.previewAlt', { name: project.name })} loading="lazy" decoding="async" />
                         </Link>
                         <div className="catalog-project-body">
-                            <div className="catalog-project-context"><span>{t(`projectsPage.categories.${project.category}`)}</span><span>{t(`caseStudy.status.${project.statusKey}`)}</span></div>
+                            <div className="catalog-project-context"><span>{t(`projectsPage.categories.${project.category}`)}</span><ProjectStatus status={project.statusKey} text={t(`caseStudy.status.${project.statusKey}`)} /></div>
                             <h2><Link to={`/proyectos/${project.slug}`}>{project.name}<ArrowUpRight size={18} aria-hidden="true" /></Link></h2>
                             <p>{t(`projects.items.${project.labelTranslate}.description`)}</p>
-                            <ul className="catalog-project-tech" aria-label={t('projectsPage.technologies')}>{project.technologies.slice(0, 4).map(tech => <li key={tech.name}>{tech.name}</li>)}{project.technologies.length > 4 && <li title={project.technologies.slice(4).map(tech => tech.name).join(', ')}>+{project.technologies.length - 4}</li>}</ul>
+                            <ul className="catalog-project-tech" aria-label={t('projectsPage.technologies')}>{project.technologies.slice(0, 4).map(tech => <li key={tech.name}><TechnologyLabel name={tech.name} /></li>)}{project.technologies.length > 4 && <li title={project.technologies.slice(4).map(tech => tech.name).join(', ')}>+{project.technologies.length - 4}</li>}</ul>
                         </div>
                     </article>)}</div> : <div className="catalog-empty"><Search size={24} aria-hidden="true" /><h2>{t('projectsPage.empty')}</h2><p>{t('projectsPage.emptyHint')}</p><button type="button" onClick={clearFilters}>{t('projectsPage.clear')}</button></div>}
                 </> : <>
