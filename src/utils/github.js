@@ -37,11 +37,23 @@ export async function fetchCommits(repo, signal) {
     return getJSON(`${API}/repos/${GITHUB_USER}/${encodeURIComponent(repo)}/commits?per_page=5`, signal);
 }
 
-export async function fetchContributions(signal) {
+export async function fetchContributions(signal, year = 'last') {
     // Public community mirror of GitHub's contribution calendar; no client secret.
-    const data = await getJSON(`https://github-contributions-api.jogruber.de/v4/${GITHUB_USER}?y=last`, signal);
+    const period = /^\d{4}$/.test(String(year)) ? year : 'last';
+    const data = await getJSON(`https://github-contributions-api.jogruber.de/v4/${GITHUB_USER}?y=${period}`, signal);
     if (!Array.isArray(data.contributions)) throw new Error('unavailable');
     return data.contributions.filter(day => /^\d{4}-\d{2}-\d{2}$/.test(day.date) && Number.isFinite(day.count));
+}
+
+export async function fetchRepositoryActivity(repo, signal) {
+    const key = `portfolio-commits-v1:${repo}`;
+    try {
+        const cached = JSON.parse(sessionStorage.getItem(key));
+        if (cached && Array.isArray(cached.commits) && Date.now() - cached.updatedAt < TTL) return cached.commits;
+    } catch { /* Storage is optional. */ }
+    const commits = await getJSON(`${API}/repos/${GITHUB_USER}/${encodeURIComponent(repo)}/commits?per_page=30`, signal);
+    try { sessionStorage.setItem(key, JSON.stringify({ commits, updatedAt: Date.now() })); } catch { /* Storage is optional. */ }
+    return commits;
 }
 
 export function relativeTime(date, language, now = Date.now()) {
