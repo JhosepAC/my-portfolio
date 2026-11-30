@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useAppReady } from '../../context/AppReadyContext';
 
 export default function RouteEffects() {
-    const { pathname, hash, key } = useLocation();
+    const { pathname, hash } = useLocation();
     const { i18n } = useTranslation();
     const ready = useAppReady();
     const previousPath = useRef(null);
@@ -34,7 +34,8 @@ export default function RouteEffects() {
             }
         });
         return () => cancelAnimationFrame(frame);
-    }, [pathname, hash, key, ready]);
+    // Query-only changes (for example catalogue filters) must keep scroll and input focus.
+    }, [pathname, hash, ready]);
 
     return null;
 }

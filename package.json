@@ -8,6 +8,7 @@
     "build": "vite build",
     "icons:generate": "node scripts/generate-iconify-subset.mjs",
     "lint": "eslint .",
+    "test": "node --test scripts/*.test.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
