@@ -40,7 +40,7 @@ function Contributions() {
     }).filter(Boolean);
     const columns = Math.ceil((sorted.length + offset) / 7);
     return <section className="catalog-panel catalog-contributions" aria-labelledby="contributions-title">
-        <header className="catalog-panel-heading"><div><h2 id="contributions-title">{t('projectsPage.contributions')}</h2><p>{days ? t('projectsPage.contributionTotal', { count: total }) : t('projectsPage.loading')}</p></div><a href={`${GITHUB_PROFILE}?tab=overview`} target="_blank" rel="noreferrer">GitHub</a></header>
+        <header className="catalog-panel-heading"><div><h2 id="contributions-title">{t('projectsPage.contributions')}</h2><p>{days ? t('projectsPage.contributionTotal', { count: total }) : t(`projectsPage.${error ? 'source' : 'loading'}`)}</p></div><a href={`${GITHUB_PROFILE}?tab=overview`} target="_blank" rel="noreferrer">GitHub</a></header>
         {error ? <div className="catalog-chart-error" role="status"><p>{t('projectsPage.contributionUnavailable')}</p><button type="button" onClick={() => { setError(false); setAttempt(value => value + 1); }}>{t('projectsPage.retry')}</button></div> : days ? <>
             <div className="catalog-heatmap-scroll" tabIndex="0" role="region" aria-label={t('projectsPage.contributions')}>
                 <div className="catalog-heatmap-months" style={{ '--weeks': columns }}>{monthLabels.map(month => <span key={month.column} style={{ gridColumn: `${month.column} / span 3` }}>{month.label}</span>)}</div>

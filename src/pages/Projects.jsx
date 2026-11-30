@@ -93,6 +93,7 @@ export default function Projects() {
                 <p className="catalog-scope">{t('projectsPage.catalogScope', { count: PROJECTS_DATA.length })}<br />{t('projectsPage.technologyScope', { count: TECHNOLOGIES.length })}</p>
             </aside>
             <div className="catalog-content">
+                {view !== 'all' && <div className="catalog-mobile-sync"><span role="status">{github.loading ? t('projectsPage.loading') : github.data ? t('projectsPage.updated', { time: relativeTime(github.data.updatedAt, language, now) }) : t('projectsPage.source')}</span><button type="button" onClick={() => github.refresh()} disabled={github.loading} aria-label={t('projectsPage.refresh')}><RefreshCw size={16} aria-hidden="true" /></button></div>}
                 {view === 'all' ? <>
                     <div className="catalog-filters">
                         <div className="catalog-search"><Search size={18} aria-hidden="true" />
@@ -117,7 +118,7 @@ export default function Projects() {
                     </div>
                     {filtered.length ? <div className="catalog-grid">{filtered.map(project => <article key={project.id} className="catalog-project">
                         <Link to={`/proyectos/${project.slug}`} className="catalog-project-image" aria-label={`${t('projectsPage.viewProject')}: ${project.name}`}>
-                            <img src={project.imageSmall || project.image} width={project.imageWidth} height={project.imageHeight} alt={t('caseStudy.previewAlt', { name: project.name })} loading="lazy" decoding="async" />
+                            <img src={project.image} srcSet={[project.imageSmaller && `${project.imageSmaller} 360w`, project.imageSmall && `${project.imageSmall} 480w`, `${project.image} ${project.imageWidth}w`].filter(Boolean).join(', ')} sizes="(max-width: 650px) calc(100vw - 40px), (max-width: 1100px) calc((100vw - 80px) / 2), (max-width: 1440px) calc((100vw - 384px) / 2), 528px" width={project.imageWidth} height={project.imageHeight} alt={t('caseStudy.previewAlt', { name: project.name })} loading="lazy" decoding="async" />
                         </Link>
                         <div className="catalog-project-body">
                             <div className="catalog-project-context"><span>{t(`projectsPage.categories.${project.category}`)}</span><span>{t(`caseStudy.status.${project.statusKey}`)}</span></div>

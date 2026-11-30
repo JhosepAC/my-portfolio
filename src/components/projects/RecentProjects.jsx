@@ -35,7 +35,7 @@ function Repository({ repo, now }) {
         {repo.description && <p className="catalog-repo-description">{repo.description}</p>}
         <div className="catalog-repo-meta">{repo.language && <span>{repo.language}</span>}<span><GitBranch size={13} aria-hidden="true" />{repo.default_branch}</span><time dateTime={repo.pushed_at} title={new Date(repo.pushed_at).toLocaleString(i18n.resolvedLanguage)}>{t('projectsPage.pushed', { time: relativeTime(repo.pushed_at, i18n.resolvedLanguage, now) })}</time></div>
         <button type="button" className="catalog-commits-toggle" aria-expanded={expanded} aria-controls={`commits-${repo.id}`} onClick={() => setExpanded(value => !value)}><GitCommitHorizontal size={16} aria-hidden="true" />{t(`projectsPage.${expanded ? 'hideCommits' : 'commits'}`)}<ChevronDown size={14} aria-hidden="true" /></button>
-        {expanded && <div id={`commits-${repo.id}`}><CommitList repo={repo.name} now={now} /></div>}
+        <div id={`commits-${repo.id}`} hidden={!expanded}>{expanded && <CommitList repo={repo.name} now={now} />}</div>
     </article>;
 }
 
