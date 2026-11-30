@@ -131,7 +131,7 @@
 .catalog-project-tech li { display: flex; align-items: center; }
 .catalog-live-count { padding: 0 6px; border-radius: 4px; background: var(--catalog-green-soft); color: var(--catalog-green); }
 .catalog-fresh-dot, .catalog-repo-mark { display: inline-block; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--catalog-green); }
-.catalog-activity-lead { border: 1px solid var(--line-strong); border-radius: var(--radius-lg); padding: 24px; background: var(--bg-secondary); }
+.catalog-activity-lead { border: 1px solid var(--catalog-green-border); border-radius: var(--radius-lg); padding: 24px; background: var(--bg-secondary); }
 .catalog-activity-lead.has-fresh-pushes { border-color: var(--catalog-green-border); }
 .catalog-activity-lead > .catalog-panel-heading { padding-bottom: 20px; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
 .catalog-activity-badge { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; color: var(--catalog-cyan); font-size: 12px; border: 1px solid var(--line-strong); border-radius: var(--radius-pill); padding: 4px 10px; }
@@ -161,7 +161,7 @@
 .catalog-commit-list ul { display: flex; flex-direction: column; gap: 8px; list-style: none; }
 .catalog-commit-list li { display: flex; align-items: baseline; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 7px; }
 .catalog-commit-list li > div { min-width: 0; flex: 1; }
-.catalog-commit-list a { font-size: 12px; color: var(--ink); overflow-wrap: anywhere; }
+.catalog-commit-list a { font-size: 13px; color: var(--ink); overflow-wrap: anywhere; }
 .catalog-commit-list a:hover { text-decoration: underline; }
 .catalog-commit-list code { font-size: 11px; flex: none; background: var(--bg-muted); border-radius: 4px; padding: 1px 5px; }
 .catalog-commit-list time { color: var(--ink-soft); font-size: 11px; flex: none; }
@@ -197,8 +197,8 @@
 .catalog-periods { display: inline-flex; flex: none; align-items: center; border: 1px solid var(--line-strong); border-radius: 8px; padding: 3px; gap: 3px; }
 .catalog-periods button { min-height: 32px; padding: 4px 10px; border-radius: 5px; font-size: 11px; color: var(--ink-soft); }
 .catalog-periods button[aria-pressed='true'] { color: var(--bg-primary); background: var(--ink); }
-.catalog-heatmap-layout { display: flex; align-items: flex-start; gap: 10px; }
-.catalog-weekdays { display: grid; grid-template-rows: repeat(7, 1fr); gap: 4px; align-self: stretch; padding-top: 28px; padding-bottom: 12px; font-size: 11px; color: var(--ink-soft); min-width: 24px; }
+.catalog-heatmap-layout { position: relative; padding-left: 34px; }
+.catalog-weekdays { position: absolute; top: 28px; bottom: 12px; left: 0; width: 24px; display: grid; grid-template-rows: repeat(7, minmax(0, 1fr)); align-items: center; gap: 4px; font-size: 11px; line-height: 1; color: var(--ink-soft); }
 .catalog-heatmap-scroll { min-width: 0; flex: 1; overflow-x: auto; padding: 4px 0 12px; }
 .catalog-heatmap { display: grid; grid-template-columns: repeat(var(--weeks), minmax(10px, 1fr)); grid-template-rows: repeat(7, auto); gap: 4px; min-width: 650px; }
 .catalog-heatmap-months { display: grid; grid-template-columns: repeat(var(--weeks), minmax(10px, 1fr)); gap: 4px; min-width: 650px; margin-bottom: 8px; font-size: 11px; line-height: 16px; color: var(--ink-soft); }
@@ -244,6 +244,7 @@
 .commit-fill-other { background: var(--ink-soft); }
 .catalog-sample-error { margin-top: 16px; font-size: 12px; color: var(--ink-soft); }
 .catalog-sample-error button { min-height: 44px; text-decoration: underline; }
+.catalog-sample-note { margin-top: 18px; font-size: 11px; color: var(--ink-soft); }
 .catalog-extra-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .catalog-extra-metrics > div { padding: 16px; border-radius: var(--radius-sm); background: var(--bg-secondary); }
 .catalog-extra-metrics dt { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--ink-soft); }
@@ -307,6 +308,7 @@
     .catalog-periods button { min-height: 36px; padding-inline: 10px; }
     .catalog-contributions .catalog-panel-heading { flex-direction: column; gap: 0; }
     .catalog-weekdays { display: none; }
+    .catalog-heatmap-layout { padding-left: 0; }
     .catalog-radar-detail { font-size: 11px; }
     .catalog-older-activity > header > span { display: none; }
 

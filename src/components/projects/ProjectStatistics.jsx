@@ -69,6 +69,7 @@ function CommitDistribution({ repos }) {
     return <section className="catalog-panel catalog-commit-distribution" aria-labelledby="commit-types-title">
         <header className="catalog-panel-heading"><div><h2 id="commit-types-title">Conventional Commits</h2><p>{current ? t('projectsPage.commitSampleScope', { count: current.total, repositories: current.repositories }) : t('projectsPage.commitSampleHint')}</p></div><GitCommitHorizontal size={18} aria-hidden="true" /></header>
         {current && current.total > 0 ? <ul className="catalog-commit-types">{COMMIT_TYPES.map(type => <li key={type}><div><span><b className={`commit-${type}`}>{t(`projectsPage.commitTypes.${type}.label`)}</b><span>{t(`projectsPage.commitTypes.${type}.description`)}</span></span><strong>{Math.round(current.counts[type] / current.total * 100)}%</strong></div><div className="catalog-breakdown-track"><span className={`commit-fill-${type}`} style={{ width: `${current.counts[type] / current.total * 100}%` }} /></div></li>)}</ul> : <p className="catalog-loading">{current || !names ? t('projectsPage.noCommitSample') : t('projectsPage.loading')}</p>}
+        {current && current.total > 0 && <p className="catalog-sample-note">{t('projectsPage.commitSampleHint')}</p>}
         {current?.failed > 0 && <div className="catalog-sample-error"><p>{t('projectsPage.partialSample')}</p><button type="button" onClick={() => setAttempt(value => value + 1)}>{t('projectsPage.retry')}</button></div>}
     </section>;
 }

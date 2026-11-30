@@ -28,7 +28,7 @@ function CommitList({ repo, now, limit = 5 }) {
             const parsed = parseCommit(commit.commit.message);
             return <li key={commit.sha}>
                 <code>{commit.sha.slice(0, 7)}</code>
-                <div><a href={commit.html_url} target="_blank" rel="noreferrer"><span className={`catalog-commit-prefix commit-${parsed.group}`}>{parsed.prefix}</span>{parsed.text}</a><span className="catalog-commit-author">{commit.commit.author?.name}</span></div>
+                <div><a href={commit.html_url} target="_blank" rel="noreferrer"><span className={`catalog-commit-prefix commit-${parsed.group}`}>{parsed.prefix}</span>{parsed.text}</a><span className="catalog-commit-author">{commit.commit.author?.name} · {relativeTime(commit.commit.author?.date || commit.commit.committer.date, i18n.resolvedLanguage, now)}</span></div>
                 <time dateTime={commit.commit.author?.date || commit.commit.committer.date}>{relativeTime(commit.commit.author?.date || commit.commit.committer.date, i18n.resolvedLanguage, now)}</time>
             </li>;
         })}</ul> : <p>{t('projectsPage.noCommits')}</p>}
