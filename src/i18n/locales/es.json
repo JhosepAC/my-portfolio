@@ -71,6 +71,12 @@
       "badge": "EN DESARROLLO"
     },
     "items": {
+      "cutly": {
+        "description": "Herramienta web anónima para quitar fondos con IA y componer imágenes con fondos sólidos, degradados o propios."
+      },
+      "qracer": {
+        "description": "Juego arcade 3D en el navegador con control táctil desde el móvil, modos de carrera y operación local o web."
+      },
       "finzi": {
         "description": "Finanzas personales en PEN y USD: cuentas, movimientos, deudas y gastos fijos, con reportes y Telegram opcional."
       },
@@ -540,6 +546,139 @@
     "joticalendarAlt": "Calendario mensual con eventos de varios días y una revisión con hora",
     "joticalendarCaption": "Calendario: vista mensual con eventos de día completo y eventos con hora.",
     "items": {
+      "cutly": {
+        "tagline": "Quita el fondo. Conserva la imagen.",
+        "summary": "Cutly es un producto web anónimo en desarrollo para eliminar fondos de imágenes con IA y sustituirlos por fondos sólidos, degradados, bibliotecas curadas o imágenes propias.",
+        "problem": "Eliminar fondos y preparar una imagen reutilizable suele obligar a instalar herramientas pesadas, crear una cuenta o subir el archivo a servicios opacos. Cutly busca reducir ese flujo a una operación privada y directa, sin persistir el archivo ni pedir datos personales.",
+        "objectives": [
+          "Permitir una edición anónima desde la carga hasta la exportación.",
+          "Separar con precisión el sujeto del fondo original.",
+          "Ofrecer composición con fondos sólidos, degradados, bibliotecas e imágenes propias.",
+          "Mantener el procesamiento en memoria y evitar almacenamiento innecesario."
+        ],
+        "solution": "Diseñé un monorepo con una interfaz web y BFF en Next.js, además de un servicio de inferencia en Python aislado del navegador. El benchmark F01 validó modelos y presupuesto de calidad; isnet-general-use es el baseline, con alternativas para fallback y hardware de mayor capacidad. La composición final y la exportación se planifican en el navegador mediante Canvas y Web Worker.",
+        "highlights": [
+          {"title": "Uso anónimo", "text": "Sin cuentas, perfiles, suscripciones ni base de datos para el flujo principal."},
+          {"title": "Eliminación de fondo", "text": "Arquitectura preparada para rembg/ONNX Runtime y selección entre modelos según calidad y hardware."},
+          {"title": "Composición flexible", "text": "Plan de fondos sólidos, degradados, biblioteca curada, imágenes propias y fondos generados por IA."},
+          {"title": "Exportación privada", "text": "Canvas y Web Worker procesan el encuadre y exportan PNG/JPG sin persistir imágenes por defecto."}
+        ],
+        "technicalDecisions": [
+          {"title": "Monorepo modular", "text": "Next.js 16 y React 19 forman la web/BFF; FastAPI separa la inferencia de IA. Turborepo, pnpm y OpenAPI coordinan el desarrollo."},
+          {"title": "Privacidad por diseño", "text": "El flujo evita autenticación y persistencia de imágenes. El servicio de IA no se expone directamente y usa un token interno."},
+          {"title": "IA verificable", "text": "Un benchmark reproducible y contratos OpenAPI versionados permiten medir calidad y evolucionar proveedores sin acoplar la interfaz."}
+        ],
+        "future": [
+          "Implementar las pantallas y el flujo completo de carga, recorte y exportación.",
+          "Integrar el benchmark F01 con el servicio de inferencia real.",
+          "Validar exportación, cancelación y limpieza de recursos con pruebas E2E."
+        ],
+        "galleryIntro": "Estado actual de la interfaz y la landing esqueleto. El flujo de edición todavía se encuentra en desarrollo.",
+        "results": "Cutly se encuentra en fase de construcción F03/F04. El monorepo, los esqueletos web/IA, los contratos OpenAPI, las pruebas base y el benchmark de modelos están disponibles; la interfaz funcional y el editor aún continúan en desarrollo."
+      },
+      "qracer": {
+        "tagline": "Circuito costero. Enlace móvil. Carrera local.",
+        "summary": "QRacer es un juego arcade 3D para navegador que vincula la PC con un teléfono mediante QR, permitiendo usar el móvil como mando con sensor, volante táctil o controles de pantalla.",
+        "problem": "Crear una experiencia de conducción compartida entre PC y móvil exige resolver más que el juego: una escena 3D, vinculación segura, transporte en red local, recuperación ante fallos y controles adaptables a distintos teléfonos.",
+        "objectives": [
+          "Mantener una carrera fluida en el navegador con un renderer 3D.",
+          "Convertir el móvil en un mando sin instalar una aplicación.",
+          "Soportar teclado y diferentes métodos de entrada táctil.",
+          "Permitir operación local y distribuir el proyecto sin servicios pagados."
+        ],
+        "solution": "Construí una aplicación web modular con Three.js y TypeScript, más un relay local y un relay web compatible con Cloudflare. Una sesión aislada vincula PC y teléfono mediante una invitación QR de un solo uso. La entrada se intercambia por WebSocket y WebRTC, con recuperación al relay cuando el transporte directo falla.",
+        "highlights": [
+          {"title": "Mando móvil por QR", "text": "Vinculación con el teléfono mediante enlace QR, código de sesión y aprobación en la PC."},
+          {"title": "Cuatro modos de carrera", "text": "Infinito, práctica, contrarreloj y desafío diario con objetivos, resultados y récords locales."},
+          {"title": "Tres ambientes", "text": "Costa, desierto y ciudad nocturna con condiciones y progresión configurables."},
+          {"title": "Accesibilidad y recuperación", "text": "Teclado, tacto, inclinación, modo de una mano, ajuste gráfico y recuperación segura ante pérdida de conexión."},
+          {"title": "Operación sin cuentas", "text": "Progreso local, exportación/importación JSON, tarjetas PNG y distribución empaquetada sin base de usuarios."}
+        ],
+        "technicalDecisions": [
+          {"title": "PC como autoridad", "text": "El renderer y la simulación viven en la PC. El móvil envía entradas y recibe estado; esto mantiene la carrera determinista y separa responsabilidades."},
+          {"title": "Transporte redundante", "text": "WebRTC intenta una ruta directa sin retransmisión y cae al relay autenticado si falla. El código exige la misma versión de protocolo."},
+          {"title": "Partes independientes", "text": "Web, juego, protocolo, sesión y relays están separados en un monorepo, con presupuestos de bundle y herramientas de auditoría."},
+          {"title": "Calidad verificable", "text": "Vitest, Playwright, benchmarks de rendimiento y comprobaciones de licencias, secretos y paquetes cubren el desarrollo."}
+        ],
+        "future": [
+          "Completar la validación humana con dispositivos móviles reales.",
+          "Ampliar la cobertura de Firefox, WebKit y Safari/iPhone.",
+          "Publicar paquetes oficiales sin cambiar el modelo local y sin cuentas."
+        ],
+        "galleryIntro": "Captura del menú principal y los controles de configuración disponibles en la versión actual.",
+        "results": "QRacer incluye tres ambientes, cuatro modos de carrera, enlace móvil, relays local y web, diagnóstico de rendimiento y empaquetado local. El laboratorio de sensores continúa en validación; no todas las combinaciones físicas de teléfono o navegador están certificadas."
+      },
+      "ergovision-ai": {
+        "tagline": "Analiza tu postura en tiempo real, sin que el video salga de tu navegador.",
+        "summary": "ErgoVision AI es una herramienta web en desarrollo para observar hábitos posturales frente al computador. Usa la webcam y MediaPipe para estimar señales posturales en el navegador, mostrar tendencias durante una sesión y ofrecer recomendaciones preventivas sin almacenar video.",
+        "problem": "Quienes trabajan o estudian frente a una pantalla pueden pasar horas en una postura incómoda sin notarlo. Las evaluaciones ergonómicas puntuales no siempre reflejan esos hábitos cotidianos, mientras que las soluciones basadas en cámara pueden generar dudas sobre quién ve o almacena las imágenes. El reto es convertir una webcam común en una ayuda de observación continua, con respuesta rápida, controles comprensibles y privacidad desde el diseño, sin presentar una estimación visual como diagnóstico clínico.",
+        "objectives": [
+          "Procesar la postura en el navegador a partir de una webcam estándar, sin transmitir ni guardar el video.",
+          "Permitir calibrar una referencia cómoda para comparar las medidas con la postura habitual de cada persona.",
+          "Convertir las señales visuales en métricas, estados y consejos breves que ayuden a tomar pausas o ajustar el espacio de trabajo.",
+          "Dejar claro que el análisis 2D es orientativo y no reemplaza una evaluación profesional."
+        ],
+        "solution": "La aplicación combina una interfaz React y TypeScript con MediaPipe PoseLandmarker ejecutándose en el cliente. Tras conceder acceso a la cámara, el detector localiza puntos clave de la cabeza y los hombros; el analizador compara esas coordenadas con una calibración opcional, aplica reglas ajustables y suaviza las variaciones para evitar que cada movimiento aislado dispare una alerta. El dashboard presenta el estado y la evolución de la sesión, mientras un motor independiente selecciona recomendaciones y limita su frecuencia. Al finalizar, se conserva un resumen de métricas en el almacenamiento local, no las imágenes.",
+        "highlights": [
+          {
+            "title": "Cámara y análisis local",
+            "text": "Permite elegir dispositivo, solicitar permisos y pausar o reanudar la sesión. La detección se limita a una persona y corre aproximadamente a 15 FPS; usa aceleración GPU cuando está disponible y puede recurrir a CPU. El video se procesa en el navegador y no se envía ni se almacena."
+          },
+          {
+            "title": "Análisis postural calibrable",
+            "text": "La referencia personal permite comparar inclinación lateral de la cabeza y asimetría de hombros con la calibración. También estima una aproximación 2D de cabeza adelantada y calcula indicadores de simetría y estabilidad; no infiere profundidad real."
+          },
+          {
+            "title": "Estado y tendencias de sesión",
+            "text": "El dashboard muestra estado postural, métricas y gráficos de evolución. Registra el tiempo en estados, cuenta transiciones de advertencia y toma muestras de la línea temporal cada cinco segundos."
+          },
+          {
+            "title": "Recomendaciones configurables",
+            "text": "La sensibilidad puede ajustarse y las sugerencias se regulan con un intervalo de espera para evitar mensajes repetidos. El sonido de aviso es opcional."
+          },
+          {
+            "title": "Historial privado y ligero",
+            "text": "La aplicación puede guardar hasta 50 resúmenes de sesión en LocalStorage y permite gestionar las preferencias localmente. No guarda clips, fotogramas ni imágenes de la cámara."
+          }
+        ],
+        "technicalDecisions": [
+          {
+            "title": "Separación entre captura, detección y análisis",
+            "text": "El servicio de cámara administra el stream y sus permisos; PoseDetectionService inicializa MediaPipe y devuelve landmarks; el analizador convierte esos puntos en métricas y estados. Esta separación permite probar las reglas sin depender de una webcam."
+          },
+          {
+            "title": "Calibración y normalización",
+            "text": "La aplicación verifica que nariz, orejas y hombros tengan visibilidad suficiente. Las diferencias entre hombros se normalizan por el ancho estimado de estos, y la calibración ayuda a adaptar algunas comparaciones a la postura inicial del usuario."
+          },
+          {
+            "title": "Presupuesto de rendimiento y tolerancia",
+            "text": "La captura se analiza a intervalos cercanos a 66 ms para equilibrar respuesta y carga. MediaPipe intenta usar GPU y recurre a CPU si no puede inicializarla; el suavizado temporal reduce cambios bruscos en las señales."
+          },
+          {
+            "title": "Sin backend de video",
+            "text": "No se implementa una API para subir imágenes: el procesamiento queda en el cliente y solo los ajustes y resúmenes de sesión pueden persistir en el almacenamiento local del navegador."
+          }
+        ],
+        "architecture": "El flujo se organiza en cinco etapas: permiso y captura de cámara; detección de landmarks con PoseLandmarker; validación y cálculo de métricas normalizadas; clasificación y suavizado temporal; y presentación de estado, recomendaciones y resumen. La interfaz React coordina los hooks de sesión, análisis y cámara; los servicios de dominio mantienen separadas las reglas posturales del acceso a dispositivos y de la visualización.",
+        "challenges": [
+          "Reducir falsas alarmas cuando los landmarks fluctúan, se ocultan o la persona se mueve de forma natural.",
+          "Hacer comparables las medidas entre personas y encuadres distintos mediante calibración, visibilidad mínima y normalización respecto al ancho de hombros.",
+          "Mantener la detección suficientemente fluida sin ejecutar el modelo en cada frame del video.",
+          "Diseñar una experiencia de privacidad transparente cuando la webcam está activa y diferenciar con claridad video en memoria de resúmenes guardados localmente."
+        ],
+        "learnings": [
+          "Una cámara 2D permite detectar tendencias relativas, pero no medir con precisión clínica ángulos tridimensionales ni diagnosticar una condición.",
+          "La calibración personal, el suavizado y el control de frecuencia son tan importantes para la experiencia como la detección del modelo.",
+          "Separar servicios y reglas de análisis facilita probar la lógica postural sin permisos de cámara ni acceso a hardware."
+        ],
+        "future": [
+          "Validar el comportamiento con distintas cámaras, posiciones, iluminación y navegadores, documentando los casos en que la detección pierde fiabilidad.",
+          "Publicar una demo cuando el flujo de permisos, rendimiento y privacidad esté suficientemente probado.",
+          "Mejorar las métricas y recomendaciones con validación humana, manteniendo el alcance preventivo y no médico."
+        ],
+        "galleryIntro": "Recortes de la interfaz durante el desarrollo, con datos de ejemplo. Selecciona una captura para ampliarla.",
+        "results": "ErgoVision AI está en desarrollo y todavía no cuenta con una demo pública. La versión actual reúne análisis en vivo, calibración, recomendaciones, controles de cámara y resumen/historial local de sesiones. El video no se envía a servidores ni se almacena; las métricas son aproximaciones 2D orientativas y no constituyen una evaluación médica."
+      },
       "finzi": {
         "telegram": {
           "title": "Finzi en Telegram",

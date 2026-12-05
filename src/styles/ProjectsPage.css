@@ -43,7 +43,8 @@
 .catalog-page a { color: inherit; text-decoration: none; text-underline-offset: 4px; }
 .catalog-page button, .catalog-page input, .catalog-page select { font: inherit; color: inherit; }
 .catalog-page button { border: 0; background: none; }
-.catalog-page :is(a, button, input, select, summary, [tabindex]):focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.catalog-page :is(a, button, select, summary, [tabindex]):focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.catalog-page :is(input):focus-visible { outline: none; }
 .catalog-page [data-page-title]:focus { outline: none; }
 .catalog-page button:disabled { cursor: wait; opacity: .55; }
 .catalog-page button:active:not(:disabled) { transform: scale(.98); }
@@ -130,9 +131,8 @@
 .catalog-project-context .project-status .status-text { font-size: inherit; }
 .catalog-project-tech li { display: flex; align-items: center; }
 .catalog-live-count { padding: 0 6px; border-radius: 4px; background: var(--catalog-green-soft); color: var(--catalog-green); }
-.catalog-fresh-dot, .catalog-repo-mark { display: inline-block; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--catalog-green); }
-.catalog-activity-lead { border: 1px solid var(--catalog-green-border); border-radius: var(--radius-lg); padding: 24px; background: var(--bg-secondary); }
-.catalog-activity-lead.has-fresh-pushes { border-color: var(--catalog-green-border); }
+.catalog-fresh-dot { display: inline-block; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--catalog-green); }
+.catalog-activity-lead { border-radius: var(--radius-lg); padding: 24px; background: var(--bg-secondary); }
 .catalog-activity-lead > .catalog-panel-heading { padding-bottom: 20px; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
 .catalog-activity-badge { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; color: var(--catalog-cyan); font-size: 12px; border: 1px solid var(--line-strong); border-radius: var(--radius-pill); padding: 4px 10px; }
 .has-fresh-pushes .catalog-activity-badge { color: var(--catalog-green); border-color: var(--catalog-green-border); background: var(--catalog-green-soft); }
@@ -143,17 +143,15 @@
 .catalog-repo-identity { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-width: 0; }
 .catalog-repo h3 { font-size: 18px; font-weight: 650; line-height: 1.3; letter-spacing: -.025em; overflow-wrap: anywhere; }
 .catalog-repo h3 a:hover { text-decoration: underline; }
-.catalog-repo-mark { background: var(--catalog-cyan); width: 7px; height: 7px; }
-.catalog-repo-mark.is-fresh { background: var(--catalog-green); }
 .catalog-branch { display: inline-flex; align-items: center; gap: 6px; background: var(--bg-muted); border: 1px solid var(--line); border-radius: 5px; padding: 2px 7px; color: var(--ink-soft); font-size: 11px; }
-.catalog-branch svg { color: var(--catalog-green); }
+.catalog-branch svg { color: var(--ink-soft); }
 .catalog-push-time { font-size: 12px; color: var(--ink-soft); }
 .catalog-push-time.is-fresh { color: var(--catalog-green); background: var(--catalog-green-soft); border: 1px solid var(--catalog-green-border); padding: 3px 9px; border-radius: 6px; }
 .catalog-repo-description { font-size: 13px; color: var(--ink-soft); margin-top: 10px; overflow-wrap: anywhere; }
 .catalog-repo-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; color: var(--ink-soft); font-size: 12px; margin-top: 12px; }
 .catalog-repo-meta > span { display: inline-flex; align-items: center; gap: 5px; }
 .catalog-repo-meta > span[title] svg { color: var(--ink-soft); }
-.catalog-repo-meta > span[title]:nth-of-type(2) svg { color: var(--catalog-amber); }
+.catalog-repo-meta > span.has-stars svg { color: var(--catalog-amber); fill: var(--catalog-amber); }
 .catalog-commits-toggle { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; min-height: 44px; font-size: 12px !important; }
 .catalog-commits-toggle:hover { text-decoration: underline; text-underline-offset: 4px; }
 .catalog-commits-toggle[aria-expanded='true'] > svg:last-child { transform: rotate(180deg); }

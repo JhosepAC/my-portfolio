@@ -35,6 +35,7 @@ import jotiLists from '../assets/projects/joti/lists.webp';
 import jotiPages from '../assets/projects/joti/pages.webp';
 import jotiNotes from '../assets/projects/joti/notes.webp';
 import jotiCalendar from '../assets/projects/joti/calendar.webp';
+
 import finziImg from '../assets/projects/finzi/finzi-800.webp';
 import finziImgSmall from '../assets/projects/finzi/finzi-480.webp';
 import finziImgSmaller from '../assets/projects/finzi/finzi-360.webp';
@@ -43,7 +44,111 @@ import finziTelegram from '../assets/projects/finzi/telegram-800.webp';
 import finziTelegramSmall from '../assets/projects/finzi/telegram-480.webp';
 import finziTelegramOriginal from '../assets/projects/finzi/Captura de pantalla 2026-11-18 145625.png';
 
+import ergoVisionImg from '../assets/projects/ergovision-ai/ergovision-800.webp';
+import ergoVisionImgSmall from '../assets/projects/ergovision-ai/ergovision-480.webp';
+import ergoVisionImgSmaller from '../assets/projects/ergovision-ai/ergovision-360.webp';
+import ergoVisionImgLarge from '../assets/projects/ergovision-ai/ergovision-1600.webp';
+
+import cutlyImg from '../assets/projects/cutly/cutly-800.webp';
+import cutlyImgSmall from '../assets/projects/cutly/cutly-480.webp';
+import cutlyImgSmaller from '../assets/projects/cutly/cutly-360.webp';
+import cutlyImgLarge from '../assets/projects/cutly/cutly-1600.webp';
+
+import qracerImg from '../assets/projects/qracer/qracer-800.webp';
+import qracerImgSmall from '../assets/projects/qracer/qracer-480.webp';
+import qracerImgSmaller from '../assets/projects/qracer/qracer-360.webp';
+import qracerImgLarge from '../assets/projects/qracer/qracer-1600.webp';
+
 export const PROJECTS_DATA = [
+    {
+        id: 10,
+        slug: 'cutly',
+        name: 'Cutly',
+        title: 'Cutly',
+        image: cutlyImg,
+        imageSmall: cutlyImgSmall,
+        imageSmaller: cutlyImgSmaller,
+        imageLarge: cutlyImgLarge,
+        imageWidth: 800,
+        imageHeight: 500,
+        imageLargeWidth: 1440,
+        imageLargeHeight: 900,
+        metadata: { type: 'web', year: '2026' },
+        category: 'web',
+        statusKey: 'in_development',
+        gallery: [],
+        technologies: [
+            {name: 'Next.js', icon: <Icon icon="simple-icons:nextdotjs"/>},
+            {name: 'React', icon: <Icon icon="simple-icons:react"/>},
+            {name: 'TypeScript', icon: <Icon icon="simple-icons:typescript"/>},
+            {name: 'Tailwind CSS', icon: <Icon icon="simple-icons:tailwind-css"/>},
+            {name: 'Python', icon: <Icon icon="simple-icons:python"/>},
+            {name: 'FastAPI', icon: <Icon icon="simple-icons:fastapi"/>},
+            {name: 'ONNX Runtime', icon: <Icon icon="simple-icons:onnx"/>},
+            {name: 'Turborepo', icon: <Icon icon="mdi:cached"/>},
+        ],
+        github: 'https://github.com/JhosepAC/cutly',
+        labelTranslate: 'cutly'
+    },
+    {
+        id: 9,
+        slug: 'qracer',
+        name: 'QRacer',
+        title: 'QRacer',
+        image: qracerImg,
+        imageSmall: qracerImgSmall,
+        imageSmaller: qracerImgSmaller,
+        imageLarge: qracerImgLarge,
+        imageWidth: 800,
+        imageHeight: 587,
+        imageLargeWidth: 1226,
+        imageLargeHeight: 900,
+        metadata: { type: 'web', year: '2026' },
+        category: 'web',
+        statusKey: 'in_development',
+        gallery: [],
+        technologies: [
+            {name: 'TypeScript', icon: <Icon icon="simple-icons:typescript"/>},
+            {name: 'Vite', icon: <Icon icon="simple-icons:vite"/>},
+            {name: 'Three.js', icon: <Icon icon="simple-icons:threedotjs"/>},
+            {name: 'WebRTC', icon: <Icon icon="simple-icons:webrtc"/>},
+            {name: 'WebSocket', icon: <Icon icon="simple-icons:socketdotio"/>},
+            {name: 'Cloudflare', icon: <Icon icon="simple-icons:cloudflare"/>},
+            {name: 'Playwright', icon: <Icon icon="simple-icons:playwright"/>},
+            {name: 'Vitest', icon: <Icon icon="simple-icons:vitest"/>},
+        ],
+        github: 'https://github.com/JhosepAC/qracer',
+        labelTranslate: 'qracer'
+    },
+    {
+        id: 8,
+        slug: 'ergovision-ai',
+        name: 'Ergovision-AI',
+        title: 'Ergovision AI',
+        image: ergoVisionImg,
+        imageSmall: ergoVisionImgSmall,
+        imageSmaller: ergoVisionImgSmaller,
+        imageLarge: ergoVisionImgLarge,
+        imageWidth: 800,
+        imageHeight: 447,
+        imageLargeWidth: 1600,
+        imageLargeHeight: 893,
+        metadata: { type: 'web', year: '2026' },
+        category: 'web',
+        statusKey: 'in_development',
+        gallery: [],
+        technologies: [
+            {name: 'React', icon: <Icon icon="simple-icons:react"/>},
+            {name: 'TypeScript', icon: <Icon icon="simple-icons:typescript"/>},
+            {name: 'Tailwind CSS', icon: <Icon icon="simple-icons:tailwind-css"/>},
+            {name: 'MediaPipe Tasks Vision', icon: <Icon icon="simple-icons:mediapipe"/>},
+            {name: 'Vitest', icon: <Icon icon="simple-icons:vitest"/>},
+            {name: 'Testing Library', icon: <Icon icon="simple-icons:testing"/>},
+            {name: 'Git', icon: <Icon icon="simple-icons:github"/>},
+        ],
+        github: 'https://github.com/JhosepAC/ergovision-ai',
+        labelTranslate: 'ergovision'
+    },
     {
         id: 7,
         slug: 'finzi',
