@@ -15,17 +15,6 @@
     text-align: left;
 }
 
-/* ── Kicker editorial (mono) ── */
-.section-kicker {
-    display: block;
-    font-family: var(--mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-    margin-bottom: 0.9rem;
-}
-
 /* ── Badge ── */
 .section-badge {
     display: inline-flex;
@@ -108,5 +97,4 @@
         font-size: var(--subtitle-size-sm);
     }
 }
-
 

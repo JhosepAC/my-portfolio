@@ -4,7 +4,7 @@ import './SectionHeader.css';
 
 const STEP = 0.055;
 
-const SectionHeader = ({title, titleHighlight, subtitle, align = 'center', badge, stacked, highlightFirst, kicker}) => {
+const SectionHeader = ({title, titleHighlight, subtitle, align = 'center', badge, stacked, highlightFirst}) => {
     const reduced = useReducedMotion();
     const classes = [
         'section-header',
@@ -16,14 +16,6 @@ const SectionHeader = ({title, titleHighlight, subtitle, align = 'center', badge
 
     return (
         <header className={classes}>
-            {kicker && (
-                <m.span
-                    className="section-kicker"
-                    {...reveal(reduced, { distance: 12 })}
-                >
-                    {kicker}
-                </m.span>
-            )}
             {badge && (
                 <m.div
                     className="section-badge"
