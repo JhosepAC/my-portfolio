@@ -42,13 +42,13 @@ function Repository({ repo, now, lead = false }) {
     const fresh = hasFreshPush(repo, now);
     return <article className={`catalog-repo ${lead ? 'catalog-repo-lead' : 'catalog-repo-compact'} ${fresh ? 'is-fresh' : ''}`}>
         <div className="catalog-repo-heading">
-            <div className="catalog-repo-identity"><span className={`catalog-repo-mark ${fresh ? 'is-fresh' : ''}`} aria-hidden="true" /><h3><a href={repo.html_url} target="_blank" rel="noreferrer">{repo.name}</a></h3><span className="catalog-branch"><GitBranch size={13} aria-hidden="true" />{repo.default_branch}</span></div>
+            <div className="catalog-repo-identity"><h3><a href={repo.html_url} target="_blank" rel="noreferrer">{repo.name}</a></h3><span className="catalog-branch"><GitBranch size={13} aria-hidden="true" />{repo.default_branch}</span></div>
             <time className={`catalog-push-time ${fresh ? 'is-fresh' : ''}`} dateTime={repo.pushed_at} title={new Date(repo.pushed_at).toLocaleString(i18n.resolvedLanguage)}>{t('projectsPage.pushed', { time: relativeTime(repo.pushed_at, i18n.resolvedLanguage, now) })}</time>
         </div>
         {repo.description && <p className="catalog-repo-description">{repo.description}</p>}
         <div className="catalog-repo-meta">
             {repo.language && <TechnologyLabel name={repo.language} />}
-            <span title={t('projectsPage.stars')}><Star size={14} aria-hidden="true" />{repo.stargazers_count}</span>
+            <span title={t('projectsPage.stars')} className={repo.stargazers_count > 0 ? 'has-stars' : undefined}><Star size={14} aria-hidden="true" />{repo.stargazers_count}</span>
             <span title={t('projectsPage.forks')}><GitFork size={14} aria-hidden="true" />{repo.forks_count}</span>
             <span title={t('projectsPage.openIssues')}><CircleDot size={14} aria-hidden="true" />{repo.open_issues_count}</span>
             <button type="button" className="catalog-commits-toggle" aria-expanded={expanded} aria-controls={`commits-${repo.id}`} onClick={() => setExpanded(value => !value)}><GitCommitHorizontal size={15} aria-hidden="true" />{t(`projectsPage.${expanded ? 'hideCommits' : 'commits'}`)}<ChevronDown size={14} aria-hidden="true" /></button>
