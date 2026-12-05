@@ -35,7 +35,7 @@ function CaseStudy({ project }) {
 
     return <article className="case-page">
         <nav className="case-topline" aria-label={t('caseStudy.back')}>
-            <Link to="/#projects" className="case-back"><ArrowLeft size={18} aria-hidden="true" />{t('caseStudy.back')}</Link>
+            <Link to="/proyectos/" className="case-back"><ArrowLeft size={18} aria-hidden="true" />{t('caseStudy.back')}</Link>
             <span className="case-author">Jhosep Argomedo</span>
         </nav>
         <div className="case-layout">
@@ -103,15 +103,27 @@ function CaseStudy({ project }) {
         </ProjectSection>}
         <nav className="case-related" aria-labelledby="related-title">
             <h2 id="related-title">{t('caseStudy.moreProjects')}</h2>
-            <div className="case-related-list">{[next, ...PROJECTS_DATA.filter(item => ![project.slug, previous.slug, next.slug].includes(item.slug)), previous].map(item => (
-                <Link key={item.slug} to={projectPath(item.slug)} className="case-related-link">
-                    <img src={item.imageSmall || item.image} alt={t('caseStudy.previewAlt', { name: item.name })} width={item.imageWidth} height={item.imageHeight} loading="lazy" decoding="async" />
-                    <div><span>{item.slug === next.slug ? t('caseStudy.next') : item.slug === previous.slug ? t('caseStudy.previous') : t(`caseStudy.types.${item.metadata.type}`)}</span><strong>{item.name}</strong></div>
-                    <ArrowRight size={24} aria-hidden="true" />
-                </Link>
-            ))}</div>
+            <div className="case-related-grid">
+                {[previous, next].map((item, index) => {
+                    const isPrevious = index === 0;
+                    return (
+                        <Link key={item.slug} to={projectPath(item.slug)} className={`case-related-card ${isPrevious ? 'case-related-card--previous' : 'case-related-card--next'}`}>
+                            <span className="case-related-direction">
+                                {isPrevious && <ArrowLeft size={16} aria-hidden="true" />}
+                                {t(isPrevious ? 'caseStudy.previous' : 'caseStudy.next')}
+                                {!isPrevious && <ArrowRight size={16} aria-hidden="true" />}
+                            </span>
+                            <img src={item.imageSmall || item.image} alt={t('caseStudy.previewAlt', { name: item.name })} width={item.imageWidth} height={item.imageHeight} loading="lazy" decoding="async" />
+                            <span className="case-related-copy">
+                                <strong>{item.name}</strong>
+                                <span>{t(`projectsPage.items.${item.slug}.description`, { defaultValue: t(`caseStudy.types.${item.metadata.type}`) })}</span>
+                            </span>
+                        </Link>
+                    );
+                })}
+            </div>
         </nav>
-        <footer className="case-footer"><Link to="/#projects">{t('caseStudy.catalog')}</Link><Link to="/#contact">{t('caseStudy.contact')}<ArrowUpRight size={18} aria-hidden="true" /></Link></footer>
+        <footer className="case-footer"><Link to="/proyectos/">{t('caseStudy.catalog')}</Link><Link to="/#contact">{t('caseStudy.contact')}<ArrowUpRight size={18} aria-hidden="true" /></Link></footer>
     </article>;
 }
 
