@@ -43,7 +43,8 @@
 .catalog-page a { color: inherit; text-decoration: none; text-underline-offset: 4px; }
 .catalog-page button, .catalog-page input, .catalog-page select { font: inherit; color: inherit; }
 .catalog-page button { border: 0; background: none; }
-.catalog-page :is(a, button, input, select, summary, [tabindex]):focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.catalog-page :is(a, button, select, summary, [tabindex]):focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.catalog-page :is(input):focus-visible { outline: none; }
 .catalog-page [data-page-title]:focus { outline: none; }
 .catalog-page button:disabled { cursor: wait; opacity: .55; }
 .catalog-page button:active:not(:disabled) { transform: scale(.98); }

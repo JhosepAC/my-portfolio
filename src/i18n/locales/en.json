@@ -71,6 +71,12 @@
       "badge": "IN DEVELOPMENT"
     },
     "items": {
+      "cutly": {
+        "description": "Anonymous web tool for removing image backgrounds with AI and composing images with solid, gradient or custom backgrounds."
+      },
+      "qracer": {
+        "description": "A 3D browser arcade racing game with touch controls from a phone, race modes and local or web operation."
+      },
       "finzi": {
         "description": "Personal finances in PEN and USD: accounts, transactions, debts and recurring expenses, with reports and optional Telegram access."
       },
@@ -540,6 +546,139 @@
     "joticalendarAlt": "Monthly calendar with multi-day events and a timed review",
     "joticalendarCaption": "Calendar: monthly view with all-day and timed events.",
     "items": {
+      "cutly": {
+        "tagline": "Remove the background. Keep the image.",
+        "summary": "Cutly is an anonymous web product in development for removing image backgrounds with AI and replacing them with solid colors, gradients, curated libraries or custom images.",
+        "problem": "Removing backgrounds and preparing a reusable image often requires heavy software, account creation or uploading files to opaque services. Cutly aims to reduce the flow to a private, direct operation without persisting the file or collecting personal information.",
+        "objectives": [
+          "Enable anonymous editing from upload through export.",
+          "Separate the subject from the original background accurately.",
+          "Offer solid, gradient, curated-library and custom-image backgrounds.",
+          "Keep processing in memory and avoid unnecessary storage."
+        ],
+        "solution": "I designed a monorepo with a Next.js web/BFF and a Python inference service isolated from the browser. The F01 benchmark validated models and quality budgets; isnet-general-use is the baseline, with alternatives for fallback and higher-capacity hardware. Final composition and export are planned in the browser through Canvas and Web Worker.",
+        "highlights": [
+          {"title": "Anonymous use", "text": "No accounts, profiles, subscriptions or database for the main workflow."},
+          {"title": "Background removal", "text": "Architecture prepared for rembg/ONNX Runtime and model selection by quality and hardware."},
+          {"title": "Flexible composition", "text": "Solid, gradient, curated-library, custom-image and AI-generated background options."},
+          {"title": "Private export", "text": "Canvas and Web Worker process framing and export PNG/JPG without persisting images by default."}
+        ],
+        "technicalDecisions": [
+          {"title": "Modular monorepo", "text": "Next.js 16 and React 19 provide the web/BFF; FastAPI isolates AI inference. Turborepo, pnpm and OpenAPI coordinate development."},
+          {"title": "Privacy by design", "text": "The workflow avoids authentication and image persistence. The AI service is not public and requires an internal token."},
+          {"title": "Verifiable AI", "text": "A reproducible benchmark and versioned OpenAPI contracts support quality measurement and provider evolution."}
+        ],
+        "future": [
+          "Implement the complete upload, framing and export interface.",
+          "Connect the F01 benchmark to the real inference service.",
+          "Validate export, cancellation and resource cleanup with end-to-end tests."
+        ],
+        "galleryIntro": "Current interface and skeleton landing state. The editing workflow is still under development.",
+        "results": "Cutly is at F03/F04 construction. The monorepo, web/AI skeletons, OpenAPI contracts, baseline tests and model benchmark are available; the functional interface and editor remain under development."
+      },
+      "qracer": {
+        "tagline": "Coastal circuit. Mobile link. Local racing.",
+        "summary": "QRacer is a 3D browser arcade racing game that links a PC to a phone through a QR code, turning the phone into a controller with sensors, touch steering or on-screen controls.",
+        "problem": "A shared driving experience across PC and phone requires more than the game: a 3D scene, secure linking, local-network transport, failure recovery and controls adapted to different devices.",
+        "objectives": [
+          "Keep a smooth race in the browser with a 3D renderer.",
+          "Turn a phone into a controller without installing an app.",
+          "Support keyboard and multiple touch input methods.",
+          "Support local operation and distribution without paid services."
+        ],
+        "solution": "I built a modular web application with Three.js and TypeScript, plus local and Cloudflare-compatible relays. An isolated session links PC and phone through a single-use QR invitation. Input is exchanged over WebSocket and WebRTC, with fallback to the relay when direct transport fails.",
+        "highlights": [
+          {"title": "QR phone controller", "text": "Link the phone through a QR invitation, session code and approval on the PC."},
+          {"title": "Four race modes", "text": "Infinite, practice, time trial and daily challenge with objectives, results and local records."},
+          {"title": "Three environments", "text": "Coast, desert and night city with configurable conditions and progression."},
+          {"title": "Accessibility and recovery", "text": "Keyboard, touch, tilt, one-hand mode, graphics adjustment and safe recovery after connection loss."},
+          {"title": "Account-free operation", "text": "Local progress, JSON import/export, PNG cards and packaged distribution without a user database."}
+        ],
+        "technicalDecisions": [
+          {"title": "PC as the authority", "text": "The PC owns the renderer and simulation. The phone sends input and receives state, keeping the race deterministic and responsibilities separated."},
+          {"title": "Redundant transport", "text": "WebRTC tries a direct relay-free route and falls back to the authenticated relay. Code requires matching protocol versions."},
+          {"title": "Independent modules", "text": "Web, game, protocol, session and relays are separated in a monorepo with bundle budgets and audit tools."},
+          {"title": "Verifiable quality", "text": "Vitest, Playwright, performance benchmarks and license, secret and package checks cover development."}
+        ],
+        "future": [
+          "Complete human validation with real mobile devices.",
+          "Expand Firefox, WebKit and Safari/iPhone coverage.",
+          "Publish official packages without changing the local, account-free model."
+        ],
+        "galleryIntro": "Screenshot of the main menu and configuration controls in the current version.",
+        "results": "QRacer includes three environments, four race modes, mobile linking, local and web relays, performance diagnostics and local packaging. The sensor laboratory remains under validation, so not every physical phone/browser combination is certified."
+      },
+      "ergovision-ai": {
+        "tagline": "Analyze your posture in real time, without your video ever leaving your browser.",
+        "summary": "ErgoVision AI is a web tool in development for observing posture habits at a computer. It uses a webcam and MediaPipe to estimate postural signals in the browser, show session trends, and provide preventive guidance without storing video.",
+        "problem": "People who work or study at a screen can spend hours in an uncomfortable posture without noticing. Occasional ergonomic assessments may not reflect these everyday habits, while camera-based tools can raise concerns about who sees or stores the footage. The challenge is to turn a regular webcam into an ongoing observation aid with responsive feedback, understandable controls, and privacy by design, without presenting a visual estimate as a clinical diagnosis.",
+        "objectives": [
+          "Process posture in the browser from a standard webcam, without transmitting or saving video.",
+          "Allow calibration against a comfortable reference posture for comparison with each person's baseline.",
+          "Turn visual signals into metrics, statuses, and brief guidance that can prompt a break or workspace adjustment.",
+          "Make clear that 2D analysis is guidance-oriented and does not replace professional assessment."
+        ],
+        "solution": "The application combines a React and TypeScript interface with MediaPipe PoseLandmarker running on the client. After camera access is granted, the local detector identifies key points around the head and shoulders; the analyzer compares these coordinates with an optional calibration, applies adjustable rules, and smooths variations so a single movement does not immediately trigger an alert. The dashboard presents the current status and session trends, while a separate engine selects recommendations and rate-limits them. At the end, a summary of metrics can be kept in local storage—not the images.",
+        "highlights": [
+          {
+            "title": "Camera and local analysis",
+            "text": "Choose a device, grant camera access, and pause or resume a session. Detection is limited to one person and runs at about 15 FPS; it uses GPU acceleration when available and can fall back to CPU. Video is processed in the browser and is not sent or stored."
+          },
+          {
+            "title": "Calibratable postural analysis",
+            "text": "A personal reference helps compare lateral head tilt and shoulder asymmetry with the calibration. The app also estimates a 2D forward-head approximation and calculates symmetry and stability indicators; it does not infer actual depth."
+          },
+          {
+            "title": "Session status and trends",
+            "text": "The dashboard shows posture status, metrics, and trend charts. It tracks time spent in each status, counts warning transitions, and samples the timeline every five seconds."
+          },
+          {
+            "title": "Configurable recommendations",
+            "text": "Sensitivity can be adjusted, and suggestions are rate-limited to avoid repetitive messages. Sound alerts are optional."
+          },
+          {
+            "title": "Private, lightweight history",
+            "text": "The app can save up to 50 session summaries in LocalStorage and manage preferences locally. It does not save clips, frames, or camera images."
+          }
+        ],
+        "technicalDecisions": [
+          {
+            "title": "Separate capture, detection, and analysis",
+            "text": "The camera service manages the stream and permissions; PoseDetectionService initializes MediaPipe and returns landmarks; the analyzer turns those points into metrics and statuses. This separation makes it possible to test the rules without a webcam."
+          },
+          {
+            "title": "Calibration and normalization",
+            "text": "The app checks that the nose, ears, and shoulders are sufficiently visible. Shoulder differences are normalized by estimated shoulder width, and calibration helps adapt some comparisons to the user's starting posture."
+          },
+          {
+            "title": "Performance budget and resilience",
+            "text": "Frames are analyzed at intervals of about 66 ms to balance responsiveness and workload. MediaPipe attempts GPU acceleration and falls back to CPU if it cannot initialize; temporal smoothing reduces abrupt changes in the signals."
+          },
+          {
+            "title": "No video backend",
+            "text": "There is no API for uploading images: processing stays on the client, while only settings and session summaries may persist in the browser's local storage."
+          }
+        ],
+        "architecture": "The flow has five stages: camera permission and capture; landmark detection with PoseLandmarker; landmark validation and normalized metric calculation; temporal classification and smoothing; and presentation of status, recommendations, and summary. The React interface coordinates camera, analysis, and session hooks, while domain services keep posture rules separate from device access and visualization.",
+        "challenges": [
+          "Reduce false alerts when landmarks fluctuate, become occluded, or the person moves naturally.",
+          "Make measurements comparable across people and camera framing through calibration, minimum visibility checks, and normalization by shoulder width.",
+          "Keep detection responsive without running the model on every video frame.",
+          "Make camera-active privacy behavior transparent and clearly distinguish video held in memory from summaries saved locally."
+        ],
+        "learnings": [
+          "A 2D camera can reveal relative trends, but it cannot accurately measure clinical 3D angles or diagnose a condition.",
+          "Personal calibration, smoothing, and rate-limiting matter to the user experience just as much as model detection.",
+          "Separating services and analysis rules makes posture logic testable without camera permissions or hardware."
+        ],
+        "future": [
+          "Validate behavior across different cameras, positions, lighting conditions, and browsers, documenting cases where detection is less reliable.",
+          "Publish a demo once camera permissions, performance, and privacy flows have been sufficiently tested.",
+          "Improve metrics and recommendations through human validation while keeping the preventive, non-medical scope."
+        ],
+        "galleryIntro": "Screenshots of the interface during development, with sample data. Select a screenshot to enlarge it.",
+        "results": "ErgoVision AI is in development and does not yet have a public demo. The current version brings together live analysis, calibration, recommendations, camera controls, and local session summaries/history. Video is not sent to servers or stored; metrics are guidance-oriented 2D estimates and are not a medical assessment."
+      },
       "finzi": {
         "telegram": {
           "title": "Finzi on Telegram",

@@ -11,6 +11,6 @@ export default function NotFound() {
         <p className="case-error-code">404</p>
         <h1 data-page-title>{t('caseStudy.noPage')}</h1>
         <p>{t('caseStudy.noPageText')}</p>
-        <Link to="/#projects" className="case-back"><ArrowLeft size={18} aria-hidden="true" />{t('caseStudy.back')}</Link>
+        <Link to="/proyectos/" className="case-back"><ArrowLeft size={18} aria-hidden="true" />{t('caseStudy.back')}</Link>
     </section>;
 }
