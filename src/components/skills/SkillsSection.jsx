@@ -1,4 +1,4 @@
-import React, {useState, useMemo, useRef, useLayoutEffect} from 'react';
+import {useState, useMemo, useRef, useEffect} from 'react';
 import {AnimatePresence, m, useReducedMotion} from 'motion/react';
 import {useTranslation} from 'react-i18next';
 import {SKILLS_DATA} from '../../utils/constants.js';
@@ -14,8 +14,9 @@ const INITIAL_VISIBLE = 16;
 function SkillResults({skills, onHeight, reduced}) {
     const gridRef = useRef(null);
 
-    useLayoutEffect(() => {
+    useEffect(() => {
         const grid = gridRef.current;
+        if (!grid) return;
         const measure = () => onHeight(grid.offsetHeight);
         measure();
         const observer = new ResizeObserver(measure);
@@ -24,7 +25,7 @@ function SkillResults({skills, onHeight, reduced}) {
     }, [onHeight]);
 
     return <m.div className="skills-grid" ref={gridRef}
-        initial={reduced ? false : {opacity: 0, y: 6}}
+        initial={false}
         animate={{opacity: 1, y: 0}}
         exit={{opacity: 0, y: reduced ? 0 : -4, transition: {duration: reduced ? 0 : 0.1, ease: 'easeIn'}}}
         transition={{duration: reduced ? 0 : 0.22, ease: EASE}}>
@@ -86,11 +87,9 @@ const SkillsSection = () => {
 
                 <m.nav
                     className="filters-container"
-                    aria-label="Skills filtering"
-                    initial={{opacity: 0, y: 20}}
-                    whileInView={{opacity: 1, y: 0}}
-                    viewport={{once: true, amount: 0.4}}
-                    transition={{duration: reduceMotion ? 0 : 0.3, ease: EASE}}
+                    aria-label={t('skills.filterLabel')}
+                    initial={false}
+                    animate={{opacity: 1, y: 0}}
                 >
                     {filters.map((filter) => (
                         <FilterButton
@@ -114,10 +113,8 @@ const SkillsSection = () => {
                 {activeFilter === 'all' && filteredSkills.length >= INITIAL_VISIBLE && (
                     <m.div
                         className="skills-show-more"
-                        initial={{opacity: 0, y: 16}}
-                        whileInView={{opacity: 1, y: 0}}
-                        viewport={{once: true, amount: 0.4}}
-                        transition={{duration: reduceMotion ? 0 : 0.3, ease: EASE}}
+                        initial={false}
+                        animate={{opacity: 1, y: 0}}
                     >
                         <m.button
                             className="skills-show-more-btn"

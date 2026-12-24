@@ -13,7 +13,7 @@ export default function ProjectHero({ project, content }) {
                 <span>{t(`caseStudy.types.${project.metadata.type}`)}</span>
                 <ProjectStatus status={project.statusKey} text={t(`caseStudy.status.${project.statusKey}`)} />
             </div>
-            <ProjectActions github={project.github} live={project.live} release={project.release} projectTitle={project.name} />
+            <ProjectActions github={project.github} live={project.live} release={project.release} projectTitle={project.name} projectSlug={project.slug} />
             {project.category === 'desktop' && !isExternalProjectUrl(project.live) && !isExternalProjectUrl(project.release) && <p className="case-resource-note">{t('caseStudy.noLive')}</p>}
         </header>
     );

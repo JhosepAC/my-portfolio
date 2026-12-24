@@ -1,18 +1,13 @@
-import { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, m } from 'motion/react';
 import { X, ExternalLink } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { useDialogA11y } from '../../hooks/useDialogA11y';
 import './CertificateImageViewer.css';
 
 const CertificateImageViewer = ({ isOpen, onClose, imageSrc, title, onOpenModal }) => {
     const { t } = useTranslation();
-
-    useEffect(() => {
-        if (isOpen) document.body.style.overflow = 'hidden';
-        else document.body.style.overflow = 'unset';
-        return () => { document.body.style.overflow = 'unset'; };
-    }, [isOpen]);
+    const dialogRef = useDialogA11y(isOpen, onClose);
 
     return createPortal(
         <AnimatePresence>
@@ -26,7 +21,12 @@ const CertificateImageViewer = ({ isOpen, onClose, imageSrc, title, onOpenModal 
                     transition={{ duration: 0.22, ease: 'easeOut' }}
                 >
                     <m.div
+                        ref={dialogRef}
+                        tabIndex={-1}
                         className="cert-image-content"
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label={title}
                         onClick={(e) => e.stopPropagation()}
                         initial={{ opacity: 0, scale: 0.97, y: 12 }}
                         animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -35,8 +35,8 @@ const CertificateImageViewer = ({ isOpen, onClose, imageSrc, title, onOpenModal 
                     >
                         <div className="cert-image-header">
                             <h3>{title}</h3>
-                            <button onClick={onClose} className="cert-image-close" aria-label="Cerrar">
-                                <X size={20} />
+                            <button type="button" onClick={onClose} className="cert-image-close" aria-label={t('caseStudy.close')}>
+                                <X size={20} aria-hidden="true" />
                             </button>
                         </div>
 
@@ -46,6 +46,7 @@ const CertificateImageViewer = ({ isOpen, onClose, imageSrc, title, onOpenModal 
 
                         <div className="cert-image-footer">
                             <button
+                                type="button"
                                 className="cert-image-modal-btn"
                                 onClick={() => {
                                     onClose();
@@ -53,8 +54,8 @@ const CertificateImageViewer = ({ isOpen, onClose, imageSrc, title, onOpenModal 
                                     setTimeout(() => onOpenModal(), 180);
                                 }}
                             >
-                                <ExternalLink size={16} />
-                                <span>{t('education.openAsModal', 'Abrir como modal')}</span>
+                                <ExternalLink size={16} aria-hidden="true" />
+                                <span>{t('education.openAsModal')}</span>
                             </button>
                         </div>
                     </m.div>

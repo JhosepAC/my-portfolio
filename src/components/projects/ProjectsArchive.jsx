@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { m, useReducedMotion } from 'motion/react';
 import { reveal } from '../../utils/motionVariants';
 import { projectPath } from '../../utils/projectUrls';
+import { useLocale } from '../../hooks/useLocale';
 import './ProjectsArchive.css';
 
 /**
@@ -14,6 +15,7 @@ import './ProjectsArchive.css';
  */
 export default function ProjectsArchive({ projects }) {
     const { t } = useTranslation();
+    const { lpath } = useLocale();
     const reduceMotion = useReducedMotion();
 
     return <m.div {...reveal(reduceMotion, { distance: 20 })}>
@@ -23,7 +25,7 @@ export default function ProjectsArchive({ projects }) {
                 <p className="projects-archive-text">{t('projects.archive.text', { count: projects.length })}</p>
                 <p className="projects-archive-hint">{t('projects.archive.hint')}</p>
             </div>
-            <Link to="/proyectos" className="projects-archive-action">
+            <Link to={lpath('/proyectos')} className="projects-archive-action">
                 {t('projects.archive.action')}
                 <ArrowUpRight size={20} aria-hidden="true" />
             </Link>
@@ -32,7 +34,7 @@ export default function ProjectsArchive({ projects }) {
                     {[0, 1].map(copy => <div className="projects-archive-group" key={copy}
                         aria-hidden={copy === 1 || undefined}>
                         {projects.map(project => <Link key={`${copy}-${project.slug}`}
-                            to={projectPath(project.slug)}
+                            to={lpath(projectPath(project.slug))}
                             className="projects-archive-thumb"
                             tabIndex={copy === 1 ? -1 : undefined}
                             aria-label={`${t('caseStudy.explore')}: ${project.name}`}>

@@ -1,22 +1,18 @@
-import { useEffect, lazy, Suspense } from 'react';
+import { lazy, Suspense } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, m } from 'motion/react';
+import { useTranslation } from 'react-i18next';
 import { X, Download, ExternalLink } from 'lucide-react';
 import useIsMobile from '../../hooks/useIsMobile';
+import { useDialogA11y } from '../../hooks/useDialogA11y';
 import './CertificateModal.css';
 
 const CertificatePdfViewer = lazy(() => import('./CertificatePdfViewer.jsx'));
 
 const CertificateModal = ({ isOpen, onClose, certificateUrl, title }) => {
+    const { t } = useTranslation();
     const isMobile = useIsMobile();
-    useEffect(() => {
-        if (isOpen) {
-            document.body.style.overflow = 'hidden';
-        } else {
-            document.body.style.overflow = 'unset';
-        }
-        return () => { document.body.style.overflow = 'unset'; };
-    }, [isOpen]);
+    const dialogRef = useDialogA11y(isOpen, onClose);
 
     return createPortal(
         <AnimatePresence>
@@ -30,7 +26,12 @@ const CertificateModal = ({ isOpen, onClose, certificateUrl, title }) => {
                     transition={{duration: 0.25, ease: 'easeOut'}}
                 >
                     <m.div
+                        ref={dialogRef}
+                        tabIndex={-1}
                         className="modal-content"
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label={title}
                         onClick={(e) => e.stopPropagation()}
                         initial={{opacity: 0, scale: 0.98, y: 12}}
                         animate={{opacity: 1, scale: 1, y: 0}}
@@ -46,27 +47,29 @@ const CertificateModal = ({ isOpen, onClose, certificateUrl, title }) => {
                                     href={certificateUrl}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    title="Abrir en nueva pestaña"
+                                    title={t('education.openInNewTab')}
+                                    aria-label={t('education.openInNewTab')}
                                     className="action-btn"
                                 >
-                                    <ExternalLink size={20} />
+                                    <ExternalLink size={20} aria-hidden="true" />
                                 </a>
                                 <a
                                     href={certificateUrl}
                                     download
-                                    title="Descargar"
+                                    title={t('education.download')}
+                                    aria-label={t('education.download')}
                                     className="action-btn"
                                 >
-                                    <Download size={20} />
+                                    <Download size={20} aria-hidden="true" />
                                 </a>
-                                <button onClick={onClose} className="close-btn" title="Cerrar">
-                                    <X size={24} />
+                                <button type="button" onClick={onClose} className="close-btn" title={t('education.close')} aria-label={t('education.close')}>
+                                    <X size={24} aria-hidden="true" />
                                 </button>
                             </div>
                         </div>
                         <div className="modal-body">
                             {isMobile ? (
-                                <Suspense fallback={<div className="pdf-loading">Cargando PDF...</div>}>
+                                <Suspense fallback={<div className="pdf-loading">{t('education.loading')}</div>}>
                                     <CertificatePdfViewer file={certificateUrl} />
                                 </Suspense>
                             ) : (
@@ -75,7 +78,7 @@ const CertificateModal = ({ isOpen, onClose, certificateUrl, title }) => {
                                     title={title}
                                     width="100%"
                                     height="100%"
-                                    frameBorder="0"
+                                    style={{ border: 0 }}
                                 />
                             )}
                         </div>

@@ -108,6 +108,8 @@ export const EDUCATION_DATA = [{
     status: 'completed',
     iconType: 'university',
     logo: ubbLogo,
+    logoWidth: 64,
+    logoHeight: 64,
     certificate: certificateSDLC,
     certificateImage: ubbCertificatePreview
 }, {
@@ -149,6 +151,8 @@ export const EDUCATION_DATA = [{
     status: 'ongoing',
     iconType: 'university',
     logo: upcLogo,
+    logoWidth: 35,
+    logoHeight: 35,
     endDate: 'Actualidad'
 }, {
     id: 'hacking-2022',
@@ -171,6 +175,8 @@ export const EXPERIENCE_DATA = [{
     type: 'parttime',
     iconType: 'work',
     logo: tecnovedadesLogo,
+    logoWidth: 100,
+    logoHeight: 100,
     technologies: ['HTML', 'CSS', 'JS', 'PHP', 'WordPress', 'MySQL']
 }, {
     id: 'wya-soluciones',
@@ -182,5 +188,7 @@ export const EXPERIENCE_DATA = [{
     type: 'parttime',
     iconType: 'work',
     logo: wyaLogo,
+    logoWidth: 58,
+    logoHeight: 60,
     technologies: ['.NET CORE', 'C#', 'Git', 'Figma', 'SQL Server']
 }];

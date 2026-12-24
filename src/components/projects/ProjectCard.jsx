@@ -4,6 +4,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { m, useReducedMotion } from 'motion/react';
 import useListEntrance from '../../hooks/useListEntrance';
+import { useLocale } from '../../hooks/useLocale';
 import ProjectStatus from './ProjectStatus';
 import TechStack from './TechStack';
 import ProjectActions from './ProjectActions';
@@ -12,6 +13,7 @@ import './ProjectCard.css';
 
 const ProjectCard = forwardRef(function ProjectCard({ project, index = 0 }, ref) {
     const { t } = useTranslation();
+    const { lpath } = useLocale();
     const reduceMotion = useReducedMotion();
     const entrance = useListEntrance(ref, index, 14);
     const [imageFailed, setImageFailed] = useState(false);
@@ -42,10 +44,10 @@ const ProjectCard = forwardRef(function ProjectCard({ project, index = 0 }, ref)
                 {additionalTechnologies > 0 && <span className="card-tech-more" aria-label={t('caseStudy.moreTechnologies', { count: additionalTechnologies })}>+{additionalTechnologies}</span>}
             </div>
             <div className="card-footer">
-                <Link to={projectPath(project.slug)} className="case-study-link" aria-label={`${t('caseStudy.explore')}: ${project.name}`}>
+                <Link to={lpath(projectPath(project.slug))} className="case-study-link" aria-label={`${t('caseStudy.explore')}: ${project.name}`}>
                     {t('caseStudy.explore')}<ArrowUpRight size={20} aria-hidden="true" />
                 </Link>
-                <ProjectActions github={project.github} live={project.live} release={project.release} projectTitle={project.name} />
+                <ProjectActions github={project.github} live={project.live} release={project.release} projectTitle={project.name} projectSlug={project.slug} />
             </div>
         </div>
     </m.div>;

@@ -21,7 +21,7 @@ const TimelineItem = ({item, index, isExpanded, onToggle, hasOpenedAny}) => {
     const isMobile = useIsMobile();
 
     const mainIcon = item.logo
-        ? <img src={item.logo} alt={item.institution} className="card-icon-img" loading="lazy" />
+        ? <img src={item.logo} alt={item.institution} width={item.logoWidth} height={item.logoHeight} className="card-icon-img" loading="lazy" />
         : (EDUCATION_ICONS[item.iconType.toUpperCase()] || EDUCATION_ICONS.COURSE);
 
     const toggleExpand = (e) => {
@@ -64,7 +64,7 @@ const TimelineItem = ({item, index, isExpanded, onToggle, hasOpenedAny}) => {
             <div className="dot-pulse"></div>
         </div>
 
-        <div className="timeline-card" onClick={handleCardClick} role="button" tabIndex={0} onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); handleCardClick(e); } }} aria-expanded={isExpanded}>
+        <div className="timeline-card" onClick={handleCardClick}>
             <AnimatePresence>
                 {hintActive && hintPulse && (
                     <m.div
@@ -113,7 +113,7 @@ const TimelineItem = ({item, index, isExpanded, onToggle, hasOpenedAny}) => {
 
                 <button
                     className="expand-button"
-                    aria-label={isExpanded ? 'Collapse' : 'Expand'}
+                    aria-label={isExpanded ? t('education.collapse') : t('education.expand')}
                     aria-expanded={isExpanded}
                     onClick={toggleExpand}
                 >
@@ -153,23 +153,27 @@ const TimelineItem = ({item, index, isExpanded, onToggle, hasOpenedAny}) => {
                                     <span>{t('education.viewCertificate')}</span>
                                 </m.button>
 
-                                <Suspense fallback={null}>
-                                    <CertificateModal
-                                        isOpen={isModalOpen}
-                                        onClose={() => setIsModalOpen(false)}
-                                        certificateUrl={item.certificate}
-                                        title={item.title || item.degree}
-                                    />
-                                    {item.certificateImage && (
+                                {isModalOpen && (
+                                    <Suspense fallback={null}>
+                                        <CertificateModal
+                                            isOpen
+                                            onClose={() => setIsModalOpen(false)}
+                                            certificateUrl={item.certificate}
+                                            title={item.title || item.degree}
+                                        />
+                                    </Suspense>
+                                )}
+                                {isImageOpen && item.certificateImage && (
+                                    <Suspense fallback={null}>
                                         <CertificateImageViewer
-                                            isOpen={isImageOpen}
+                                            isOpen
                                             onClose={() => setIsImageOpen(false)}
                                             imageSrc={item.certificateImage}
                                             title={item.title || item.degree}
                                             onOpenModal={() => setIsModalOpen(true)}
                                         />
-                                    )}
-                                </Suspense>
+                                    </Suspense>
+                                )}
                             </div>
                         )}
 

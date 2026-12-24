@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Globe, Menu, X, Sun, Moon, ArrowUpRight } from 'lucide-react';
 import { m, AnimatePresence } from 'motion/react';
@@ -6,11 +6,14 @@ import { useScroll } from '../../../hooks/useScroll';
 import { EASE } from '../../../utils/motionVariants';
 import { useAppReady } from '../../../context/AppReadyContext';
 import { useThemeContext } from '../../../context/ThemeContext';
-import { NAV_LINKS } from "../../../utils/constants.js";
+import { NAV_LINKS } from '../../../utils/constants.js';
 import './Navbar.css';
 import { useActiveSection } from '../../../hooks/useActiveSection';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import useIsMobile from '../../../hooks/useIsMobile';
+import { appPathFromLocation, getLangFromPath, localePath } from '../../../seo/config';
+import { setI18nLanguage } from '../../../i18n/config';
+import { trackEvent } from '../../../utils/analytics';
 
 const TerminalLogo = () => (
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" className="logo-svg" aria-hidden="true" focusable="false" width="45" height="45">
@@ -22,22 +25,27 @@ const TerminalLogo = () => (
 );
 
 const Navbar = () => {
-    const { pathname } = useLocation();
-    const isCasePage = pathname !== '/';
+    const { pathname, search, hash } = useLocation();
+    const navigate = useNavigate();
+    const lang = getLangFromPath(pathname);
+    const appPath = appPathFromLocation(pathname);
+    const isCasePage = appPath !== '/';
+    const homePath = localePath(lang, '/');
     const isMobile = useIsMobile(900);
     const menuButtonRef = useRef(null);
     const scrolled = useScroll(20);
     const ready = useAppReady();
     const { theme, toggleTheme } = useThemeContext();
-    const { i18n, t } = useTranslation();
-    const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const { t } = useTranslation();
+    const [menuOpenPath, setMenuOpenPath] = useState(null);
+    const isMenuOpen = menuOpenPath === pathname;
 
-    const sectionIds = NAV_LINKS.map(link => link.id);
+    const sectionIds = useMemo(() => NAV_LINKS.map(link => link.id), []);
     const activeSection = useActiveSection(sectionIds);
     const [hoveredId, setHoveredId] = useState(null);
 
-    const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
-    const closeMenu = () => setIsMenuOpen(false);
+    const toggleMenu = () => setMenuOpenPath(isMenuOpen ? null : pathname);
+    const closeMenu = () => setMenuOpenPath(null);
 
     const handleMenuKeyboard = event => {
         if (!isMobile || !isMenuOpen) return;
@@ -57,10 +65,20 @@ const Navbar = () => {
         }
     };
 
+    const nextLang = lang === 'es' ? 'en' : 'es';
+    const nextLangLabel = nextLang === 'en' ? 'English' : 'Español';
+
     const toggleLanguage = () => {
-        const currentLang = i18n.language.split('-')[0];
-        const newLang = currentLang === 'es' ? 'en' : 'es';
-        i18n.changeLanguage(newLang);
+        const nextPath = localePath(nextLang, appPath);
+        trackEvent('language_change', { from: lang, to: nextLang });
+        setI18nLanguage(nextLang);
+        navigate({ pathname: nextPath, search, hash });
+        closeMenu();
+    };
+
+    const handleThemeToggle = () => {
+        trackEvent('theme_toggle', { theme: theme === 'dark' ? 'light' : 'dark' });
+        toggleTheme();
     };
 
     useEffect(() => {
@@ -99,7 +117,7 @@ const Navbar = () => {
             window.removeEventListener('resize', updateHeight);
             observer?.disconnect();
         };
-    }, [i18n.language]);
+    }, [lang]);
 
     const handleBannerContactClick = (e) => {
         if (isCasePage) return;
@@ -120,9 +138,9 @@ const Navbar = () => {
             <div className={`availability-banner ${isCasePage ? 'availability-banner--case' : ''}`}>
                 <div className="availability-banner-content">
                     <span className="availability-banner-text">{t('nav.availabilityBanner')}</span>
-                    <Link to="/#contact" className="availability-banner-link" onClick={handleBannerContactClick}>
+                    <Link to={`${homePath}#contact`} className="availability-banner-link" onClick={handleBannerContactClick}>
                         <span>{t('nav.availabilityAction')}</span>
-                        <ArrowUpRight size={13} />
+                        <ArrowUpRight size={13} aria-hidden="true" />
                     </Link>
                 </div>
             </div>
@@ -131,13 +149,11 @@ const Navbar = () => {
             <div className="navbar-container">
                 <m.div
                     className="navbar-logo"
-                    initial={{opacity: 0, x: -12}}
+                    initial={false}
                     animate={ready ? {opacity: 1, x: 0} : {}}
                     transition={{duration: 0.32, ease: EASE}}
-                    aria-label="Jhosep Logo"
-                    role="img"
                 >
-                    <Link to="/" aria-label={t('nav.home')} onClick={closeMenu} style={{ color: 'inherit' }}><TerminalLogo /></Link>
+                    <Link to={homePath} aria-label={t('nav.home')} onClick={closeMenu} style={{ color: 'inherit' }}><TerminalLogo /></Link>
                 </m.div>
 
                 <AnimatePresence>
@@ -162,21 +178,21 @@ const Navbar = () => {
                         <m.li
                             key={id}
                             className="navbar-item"
-                            initial={{opacity: 0, y: -10}}
+                            initial={false}
                             animate={ready ? {opacity: 1, y: 0} : {}}
                             transition={{duration: 0.28, ease: EASE, delay: 0.03 + index * 0.045}}
                             onMouseEnter={() => setHoveredId(id)}
                         >
                             <Link
-                                to={`/#${id}`}
+                                to={`${homePath}#${id}`}
                                 className={`navbar-link ${isActive ? 'active' : ''}`}
-                                onClick={closeMenu}
+                                onClick={() => { closeMenu(); trackEvent('nav_click', { section: id }); }}
                             >
                                 {t(key)}
                                 {showIndicator && (
                                     <m.span
                                         className="navbar-indicator"
-                                        initial={{opacity: 0}}
+                                        initial={false}
                                         animate={{opacity: 1}}
                                         transition={{duration: 0.15, ease: EASE}}
                                     />
@@ -188,12 +204,12 @@ const Navbar = () => {
 
                     <li className="mobile-actions">
                         <div className="mobile-actions-group">
-                            <button onClick={toggleLanguage} className="lang-button">
-                                <Globe size={18}/>
-                                <span>{i18n.language.toUpperCase()}</span>
+                            <button onClick={toggleLanguage} className="lang-button" aria-label={t('nav.switchLanguage', { language: nextLangLabel })}>
+                                <Globe size={18} aria-hidden="true"/>
+                                <span>{lang.toUpperCase()}</span>
                             </button>
-                            <button onClick={toggleTheme} className="theme-button" aria-label={theme === 'dark' ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'}>
-                                {theme === 'dark' ? <Sun size={18}/> : <Moon size={18}/>}
+                            <button onClick={handleThemeToggle} className="theme-button" aria-label={theme === 'dark' ? t('nav.themeToLight') : t('nav.themeToDark')}>
+                                {theme === 'dark' ? <Sun size={18} aria-hidden="true"/> : <Moon size={18} aria-hidden="true"/>}
                             </button>
                         </div>
                     </li>
@@ -201,39 +217,39 @@ const Navbar = () => {
 
                 <div className="navbar-actions">
                     <m.button
-                        onClick={toggleTheme}
+                        onClick={handleThemeToggle}
                         className="theme-button desktop-only"
-                        aria-label={theme === 'dark' ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'}
-                        initial={{opacity: 0, x: 12}}
+                        aria-label={theme === 'dark' ? t('nav.themeToLight') : t('nav.themeToDark')}
+                        initial={false}
                         animate={ready ? {opacity: 1, x: 0} : {}}
                         transition={{duration: 0.32, ease: EASE, delay: 0.12}}
                     >
-                        {theme === 'dark' ? <Sun size={18}/> : <Moon size={18}/>}
+                        {theme === 'dark' ? <Sun size={18} aria-hidden="true"/> : <Moon size={18} aria-hidden="true"/>}
                     </m.button>
                     <m.button
                         onClick={toggleLanguage}
                         className="lang-button desktop-only"
-                        aria-label="Language"
-                        initial={{opacity: 0, x: 12}}
+                        aria-label={t('nav.switchLanguage', { language: nextLangLabel })}
+                        initial={false}
                         animate={ready ? {opacity: 1, x: 0} : {}}
                         transition={{duration: 0.32, ease: EASE, delay: 0.15}}
                     >
-                        <Globe size={18}/>
-                        <span className="lang-text">{i18n.language.toUpperCase()}</span>
+                        <Globe size={18} aria-hidden="true"/>
+                        <span className="lang-text">{lang.toUpperCase()}</span>
                     </m.button>
 
                     <m.button
                         className="menu-toggle"
                         ref={menuButtonRef}
                         onClick={toggleMenu}
-                        aria-label="Menu"
+                        aria-label={isMenuOpen ? t('nav.menuClose') : t('nav.menuOpen')}
                         aria-expanded={isMenuOpen}
                         aria-controls="portfolio-navigation"
-                        initial={{opacity: 0}}
+                        initial={false}
                         animate={ready ? {opacity: 1} : {}}
                         transition={{duration: 0.32, ease: EASE, delay: 0.08}}
                     >
-                        {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+                        {isMenuOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
                     </m.button>
                 </div>
             </div>
