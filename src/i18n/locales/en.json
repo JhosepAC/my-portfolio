@@ -2,6 +2,10 @@
   "loader": {
     "message": "LOADING RESOURCES..."
   },
+  "a11y": {
+    "skipToContent": "Skip to main content",
+    "downloadCv": "Download resume"
+  },
   "nav": {
     "home": "Home",
     "skills": "Skills",
@@ -10,17 +14,26 @@
     "experience": "Experience",
     "contact-me": "Contact me",
     "availabilityBanner": "Open to internships, junior roles & freelance",
-    "availabilityAction": "Let's talk"
+    "availabilityAction": "Let's talk",
+    "themeToLight": "Switch to light theme",
+    "themeToDark": "Switch to dark theme",
+    "switchLanguage": "Switch language to {{language}}",
+    "menuOpen": "Open navigation menu",
+    "menuClose": "Close navigation menu"
   },
   "hero": {
     "status": "Available for opportunities",
     "greeting": "My name is",
     "subtitle1": "Full-stack developer turning ideas into real solutions.",
-    "subtitle2": "I build web and mobile applications and integrate AI agents to take projects beyond code."
+    "subtitle2": "I build web and mobile applications and integrate AI agents to take projects beyond code.",
+    "subtitle3": "Software Engineering student at UPC (Peru). I build web, mobile and desktop applications with React, Next.js, Node.js, Python and Flutter.",
+    "viewProjects": "View projects",
+    "scrollDown": "Scroll to skills"
   },
   "skills": {
     "title": "Skills",
     "subtitle": "Technologies and tools I master to build complete solutions",
+    "filterLabel": "Filter skills",
     "filters": {
       "all": "All",
       "languages": "Languages",
@@ -214,6 +227,9 @@
     "archiveDescription": "Completed courses and programs.",
     "areas": { "security": "Security", "data": "Data", "agile": "Agile practice" },
     "close": "Close certificate",
+    "expand": "Expand details",
+    "collapse": "Collapse details",
+    "openInNewTab": "Open in a new tab",
     "openPdf": "Open PDF",
     "download": "Download PDF",
     "loading": "Loading certificate…",
@@ -396,11 +412,15 @@
       "errors": {
         "nameRequired": "Name is required",
         "nameMin": "Name must be at least 2 characters",
+        "nameMax": "Name must not exceed 100 characters",
         "emailRequired": "Email is required",
         "emailInvalid": "Please enter a valid email",
+        "emailMax": "Email must not exceed 254 characters",
         "subjectRequired": "Subject is required",
+        "subjectMax": "Subject must not exceed 150 characters",
         "messageRequired": "Message is required",
-        "messageMin": "Message must be at least 10 characters"
+        "messageMin": "Message must be at least 10 characters",
+        "messageMax": "Message must not exceed 5000 characters"
       },
       "validationSummary": "Check the marked fields to send your message."
     },
