@@ -4,9 +4,10 @@ const seededRandom = seed => { const x = Math.sin(seed) * 10000; return x - Math
 export default function GlobalParticles() {
     const mobile = useMediaQuery('(max-width: 768px)');
     const reduced = useMediaQuery('(prefers-reduced-motion: reduce)');
-    const [hidden, setHidden] = useState(() => document.hidden);
+    const [hidden, setHidden] = useState(false);
     useEffect(() => {
         const update = () => setHidden(document.hidden);
+        update();
         document.addEventListener('visibilitychange', update);
         return () => document.removeEventListener('visibilitychange', update);
     }, []);

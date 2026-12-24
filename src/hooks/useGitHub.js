@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { fetchGitHub, readGitHubCache } from '../utils/github';
+import { fetchGitHub } from '../utils/github';
 
 export function useGitHub() {
-    const [data, setData] = useState(readGitHubCache);
+    // Start empty on both server and client so hydration never differs when a
+    // session cache exists; the cached value is applied by the first fetch.
+    const [data, setData] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     const controller = useRef(null);

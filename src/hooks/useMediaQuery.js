@@ -1,11 +1,19 @@
-import { useCallback, useMemo, useSyncExternalStore } from 'react';
+import { useCallback, useSyncExternalStore } from 'react';
 
 export default function useMediaQuery(query) {
-    const media = useMemo(() => window.matchMedia(query), [query]);
     const subscribe = useCallback(listener => {
-        media.addEventListener('change', listener);
-        return () => media.removeEventListener('change', listener);
-    }, [media]);
-    const snapshot = useCallback(() => media.matches, [media]);
-    return useSyncExternalStore(subscribe, snapshot, () => false);
+        if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+            return () => {};
+        }
+        const media = window.matchMedia(query);
+        media.addEventListener?.('change', listener);
+        return () => media.removeEventListener?.('change', listener);
+    }, [query]);
+
+    const getSnapshot = useCallback(() => {
+        if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return false;
+        return window.matchMedia(query).matches;
+    }, [query]);
+
+    return useSyncExternalStore(subscribe, getSnapshot, () => false);
 }

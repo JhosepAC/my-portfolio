@@ -21,7 +21,7 @@ export default function GlobalGrid() {
     const dotX = useTransform(x, value => value - 3);
     const dotY = useTransform(y, value => value - 3);
     const { scrollY } = useScroll();
-    const viewport = useRef({ width: window.innerWidth, height: window.innerHeight });
+    const viewport = useRef({ width: 1280, height: 720 });
     const gridX = useTransform(x, value => desktop && !reduced ? (value / viewport.current.width - 0.5) * 20 : 0);
     const gridY = useTransform([y, scrollY], ([pointer, scroll]) => desktop && !reduced ? ((pointer + scroll) / viewport.current.height - 0.5) * 20 : 0);
 
@@ -29,6 +29,7 @@ export default function GlobalGrid() {
         const updateViewport = () => {
             viewport.current = { width: window.innerWidth, height: window.innerHeight };
         };
+        updateViewport();
         window.addEventListener('resize', updateViewport, { passive: true });
         return () => window.removeEventListener('resize', updateViewport);
     }, []);

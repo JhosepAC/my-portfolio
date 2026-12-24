@@ -2,7 +2,7 @@ import {memo} from 'react';
 import {m} from 'motion/react';
 import {useTranslation} from 'react-i18next';
 import {SOCIAL_ICONS, SOCIAL_LINKS} from "../../utils/constants.js";
-import {EASE} from '../../utils/motionVariants';
+import {trackEvent} from '../../utils/analytics';
 import './SocialContact.css';
 
 const SocialContact = () => {
@@ -11,10 +11,8 @@ const SocialContact = () => {
 
     return (<m.div
         className="social-contact"
-        initial={{opacity: 0, x: -12}}
-        whileInView={{opacity: 1, x: 0}}
-        viewport={{once: true, amount: 0.3}}
-        transition={{duration: 0.3, ease: EASE, delay: 0.1}}
+        initial={false}
+        animate={{opacity: 1, x: 0}}
     >
         <h3 className="social-contact-title">{t('contact.social.title')}</h3>
         <div className="social-contact-links">
@@ -26,6 +24,7 @@ const SocialContact = () => {
                 className="social-contact-link"
                 aria-label={social.handle ? `${social.name}: ${social.handle}` : social.name}
                 title={social.handle ? `${social.name}: ${social.handle}` : social.name}
+                onClick={() => trackEvent('social_click', {network: social.id, source: 'contact'})}
             >
                         <span className="social-contact-icon">
                             <svg

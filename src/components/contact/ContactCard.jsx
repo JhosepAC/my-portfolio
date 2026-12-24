@@ -5,10 +5,11 @@ import PropTypes from 'prop-types';
 import './ContactCard.css';
 import {CONTACT_ICONS} from "../../utils/Icons.jsx";
 import {EASE} from '../../utils/motionVariants';
+import {trackEvent} from '../../utils/analytics';
 
 const ActionButton = memo(({onClick, href, title, icon, className = ""}) => {
     const commonProps = {
-        className: `action-btn-mini ${className}`, title, 'aria-label': title
+        className: `action-btn-mini ${className}`, title, 'aria-label': title, onClick
     };
 
     if (href) {
@@ -44,20 +45,20 @@ const ContactCard = ({method, index}) => {
         try {
             await navigator.clipboard.writeText(value);
             setIsCopied(true);
+            trackEvent('copy_contact', {method: id, source: 'contact_card'});
         } catch {
             setCopyError(true);
         }
         copyTimer.current = setTimeout(() => { setIsCopied(false); setCopyError(false); }, 2000);
-    }, [value]);
+    }, [id, value]);
 
     const canCopy = id === 'email' || id === 'phone';
 
     return (<m.div
             className="contact-card-compact"
-            initial={{opacity: 0, x: -12}}
-            whileInView={{opacity: 1, x: 0}}
+            initial={false}
+            animate={{opacity: 1, x: 0}}
             whileHover={{y: -2}}
-            viewport={{once: true, amount: 0.3}}
             transition={{duration: 0.3, ease: EASE, delay: Math.min(index, 2) * 0.055}}
         >
             <div className="card-icon-mini" aria-hidden="true">
@@ -71,6 +72,7 @@ const ContactCard = ({method, index}) => {
                     className="card-value-mini"
                     target={action?.href?.startsWith('http') ? '_blank' : undefined}
                     rel={action?.href?.startsWith('http') ? 'noopener noreferrer' : undefined}
+                    onClick={() => trackEvent('contact_click', {method: id, source: 'contact_card'})}
                 >
                     {value}
                 </a>
@@ -88,6 +90,7 @@ const ContactCard = ({method, index}) => {
                     href={action?.href}
                     title={action?.label || title}
                     icon={CONTACT_ICONS.EXTERNAL_LINK}
+                    onClick={() => trackEvent('contact_click', {method: id, source: 'contact_card_action'})}
                 />
             </div>
             <span className="contact-sr-only" role="status" aria-live="polite">

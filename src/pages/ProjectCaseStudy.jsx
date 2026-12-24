@@ -1,9 +1,11 @@
+import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { PROJECTS_DATA, getProjectBySlug, groupTechnologies } from '../data/projectsData';
 import { isExternalProjectUrl, projectPath } from '../utils/projectUrls';
-import { usePageMetadata } from '../hooks/usePageMetadata';
+import { useLocale } from '../hooks/useLocale';
+import { trackEvent } from '../utils/analytics';
 import ProjectHero from '../components/projects/ProjectHero';
 import ProjectMetadata from '../components/projects/ProjectMetadata';
 import ProjectSection from '../components/projects/ProjectSection';
@@ -15,7 +17,8 @@ import NotFound from './NotFound';
 import '../styles/ProjectCaseStudy.css';
 
 function CaseStudy({ project }) {
-    const { t, i18n } = useTranslation();
+    const { t } = useTranslation();
+    const { lang, lpath } = useLocale();
     const content = t(`caseStudy.items.${project.slug}`, { returnObjects: true });
     const index = PROJECTS_DATA.findIndex(item => item.slug === project.slug);
     const previous = PROJECTS_DATA[(index - 1 + PROJECTS_DATA.length) % PROJECTS_DATA.length];
@@ -27,15 +30,13 @@ function CaseStudy({ project }) {
         ['gallery', 'gallery', project.gallery?.length], ['results', 'results', content.results]
     ].filter(([, , present]) => present);
 
-    usePageMetadata({
-        title: `${project.name} | Jhosep Argomedo`, description: content.summary,
-        image: project.image, imageWidth: project.imageWidth, imageHeight: project.imageHeight,
-        imageAlt: t('caseStudy.previewAlt', { name: project.name }), language: i18n.resolvedLanguage,
-    });
+    useEffect(() => {
+        trackEvent('view_project', { project_slug: project.slug, project_name: project.name, language: lang });
+    }, [project.slug, project.name, lang]);
 
     return <article className="case-page">
         <nav className="case-topline" aria-label={t('caseStudy.back')}>
-            <Link to="/proyectos/" className="case-back"><ArrowLeft size={18} aria-hidden="true" />{t('caseStudy.back')}</Link>
+            <Link to={lpath('/proyectos')} className="case-back"><ArrowLeft size={18} aria-hidden="true" />{t('caseStudy.back')}</Link>
             <span className="case-author">Jhosep Argomedo</span>
         </nav>
         <div className="case-layout">
@@ -99,7 +100,7 @@ function CaseStudy({ project }) {
             <div><p>{content.results}</p>
                 {isExternalProjectUrl(project.github) && <a className="case-source" href={`${project.github.replace(/\/$/, '')}#readme`} target="_blank" rel="noopener noreferrer">{t('caseStudy.source')}<ArrowUpRight size={16} aria-hidden="true" /></a>}
             </div>
-            <ProjectActions github={project.github} live={project.live} release={project.release} projectTitle={project.name} />
+            <ProjectActions github={project.github} live={project.live} release={project.release} projectTitle={project.name} projectSlug={project.slug} />
         </ProjectSection>}
         <nav className="case-related" aria-labelledby="related-title">
             <h2 id="related-title">{t('caseStudy.moreProjects')}</h2>
@@ -107,7 +108,7 @@ function CaseStudy({ project }) {
                 {[previous, next].map((item, index) => {
                     const isPrevious = index === 0;
                     return (
-                        <Link key={item.slug} to={projectPath(item.slug)} className={`case-related-card ${isPrevious ? 'case-related-card--previous' : 'case-related-card--next'}`}>
+                        <Link key={item.slug} to={lpath(projectPath(item.slug))} className={`case-related-card ${isPrevious ? 'case-related-card--previous' : 'case-related-card--next'}`}>
                             <span className="case-related-direction">
                                 {isPrevious && <ArrowLeft size={16} aria-hidden="true" />}
                                 {t(isPrevious ? 'caseStudy.previous' : 'caseStudy.next')}
@@ -116,14 +117,14 @@ function CaseStudy({ project }) {
                             <img src={item.imageSmall || item.image} alt={t('caseStudy.previewAlt', { name: item.name })} width={item.imageWidth} height={item.imageHeight} loading="lazy" decoding="async" />
                             <span className="case-related-copy">
                                 <strong>{item.name}</strong>
-                                <span>{t(`projectsPage.items.${item.slug}.description`, { defaultValue: t(`caseStudy.types.${item.metadata.type}`) })}</span>
+                                <span>{t(`projectsPage.items.${item.labelTranslate}.description`, { defaultValue: t(`caseStudy.types.${item.metadata.type}`) })}</span>
                             </span>
                         </Link>
                     );
                 })}
             </div>
         </nav>
-        <footer className="case-footer"><Link to="/proyectos/">{t('caseStudy.catalog')}</Link><Link to="/#contact">{t('caseStudy.contact')}<ArrowUpRight size={18} aria-hidden="true" /></Link></footer>
+        <footer className="case-footer"><Link to={lpath('/proyectos')}>{t('caseStudy.catalog')}</Link><Link to={`${lpath('/')}#contact`}>{t('caseStudy.contact')}<ArrowUpRight size={18} aria-hidden="true" /></Link></footer>
     </article>;
 }
 

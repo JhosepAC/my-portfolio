@@ -19,63 +19,41 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
 
-  <!-- ============================================================
-       SEO
-  ============================================================= -->
-  <title>Jhosep Argomedo | Full Stack Developer & Software Engineer</title>
-  <meta name="description" content="Estudiante de Ingeniería de Software (UPC, Perú) y desarrollador Full Stack. Trabajo con React, Vue, Node.js y Flutter, con foco en aprender nuevas tecnologías." />
-  <meta name="keywords" content="Jhosep Argomedo, Jhosep Argomedo desarrollador, Jhosep Argomedo software engineer, programador full stack, desarrollador full stack, desarrollador web, desarrollador frontend, desarrollador móvil, ingeniero de software Perú, React developer, Vue developer, mobile developer, web developer, freelance developer" />
+  <!-- Managed SEO head. scripts/prerender.mjs replaces this block per route. -->
+  <!--seo-start-->
+  <title>Jhosep Argomedo | Desarrollador Full Stack y Software Engineer</title>
+  <meta name="description" content="Portafolio de Jhosep Argomedo, desarrollador Full Stack y estudiante de Ingeniería de Software en UPC. Proyectos web, móviles y escritorio con React, Node.js y Python." />
   <meta name="author" content="Jhosep Argomedo" />
-  <meta name="application-name" content="Jhosep Argomedo — Portafolio" />
-  <meta name="category" content="Portafolio de desarrollo de software" />
   <meta name="robots" content="index, follow" />
   <meta name="googlebot" content="index, follow" />
   <link rel="canonical" href="https://jhosep-ac.pages.dev/" />
-
-  <!-- ============================================================
-       THEME
-  ============================================================= -->
-  <meta name="theme-color" content="#f2f2f2" />
-  <script>
-    (function() {
-      try {
-        var s = localStorage.getItem('theme');
-        var m = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        var t = s === 'dark' || s === 'light' ? s : (m ? 'dark' : 'light');
-        document.documentElement.setAttribute('data-theme', t);
-        var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', t === 'dark' ? '#0a0a0b' : '#f2f2f2');
-      } catch(e) {}
-    })();
-  </script>
-
-  <!-- ============================================================
-       OPEN GRAPH
-  ============================================================= -->
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://jhosep-ac.pages.dev/" />
   <meta property="og:site_name" content="Jhosep Argomedo — Portafolio" />
   <meta property="og:locale" content="es_PE" />
-  <meta property="og:title" content="Jhosep Argomedo | Full Stack Developer & Software Engineer" />
-  <meta property="og:description" content="Descubre el portafolio de Jhosep Argomedo, estudiante de Ingeniería de Software (UPC, Perú) y desarrollador Full Stack. Proyectos web y móviles con React, Vue, Node.js y Flutter." />
+  <meta property="og:title" content="Jhosep Argomedo | Desarrollador Full Stack y Software Engineer" />
+  <meta property="og:description" content="Portafolio de Jhosep Argomedo, desarrollador Full Stack y estudiante de Ingeniería de Software en UPC. Proyectos web, móviles y escritorio con React, Node.js y Python." />
+  <meta property="og:url" content="https://jhosep-ac.pages.dev/" />
   <meta property="og:image" content="https://jhosep-ac.pages.dev/og-image-v2.jpg" />
+  <meta property="og:image:secure_url" content="https://jhosep-ac.pages.dev/og-image-v2.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Jhosep Argomedo - Portafolio de desarrollo de software" />
-  <meta property="og:image:type" content="image/jpeg" />
-  <meta property="og:image:secure_url" content="https://jhosep-ac.pages.dev/og-image-v2.jpg" />
-
-  <!-- ============================================================
-       TWITTER / X CARDS
-  ============================================================= -->
+  <meta property="og:image:alt" content="Jhosep Argomedo — Portafolio de desarrollo de software" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:url" content="https://jhosep-ac.pages.dev/" />
-  <meta name="twitter:title" content="Jhosep Argomedo | Full Stack Developer & Software Engineer" />
-  <meta name="twitter:description" content="Estudiante de Ingeniería de Software (UPC, Perú) y desarrollador Full Stack. Proyectos con React, Vue, Node.js y Flutter." />
-  <meta name="twitter:image" content="https://jhosep-ac.pages.dev/og-image-v2.jpg" />
-  <meta name="twitter:image:alt" content="Jhosep Argomedo - Portafolio de desarrollo de software" />
   <meta name="twitter:site" content="@jhosep__ac" />
   <meta name="twitter:creator" content="@jhosep__ac" />
+  <meta name="twitter:title" content="Jhosep Argomedo | Desarrollador Full Stack y Software Engineer" />
+  <meta name="twitter:description" content="Portafolio de Jhosep Argomedo, desarrollador Full Stack y estudiante de Ingeniería de Software en UPC. Proyectos web, móviles y escritorio con React, Node.js y Python." />
+  <meta name="twitter:image" content="https://jhosep-ac.pages.dev/og-image-v2.jpg" />
+  <meta name="twitter:image:alt" content="Jhosep Argomedo — Portafolio de desarrollo de software" />
+  <meta name="twitter:url" content="https://jhosep-ac.pages.dev/" />
+  <!--seo-end-->
+
+  <!-- ============================================================
+       THEME (external script keeps CSP free of inline script hashes)
+  ============================================================= -->
+  <meta name="theme-color" content="#f2f2f2" />
+  <script src="/theme-init.js"></script>
 
   <!-- ============================================================
        FONTS (Space Grotesk + Space Mono)
@@ -88,11 +66,12 @@
     href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
   />
   <link
+    id="google-fonts"
     href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
     rel="stylesheet"
     media="print"
-    onload="this.media='all'"
   />
+  <script src="/font-loader.js"></script>
   <noscript>
     <link
       href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
@@ -102,59 +81,14 @@
 
   <!-- Agentic resource discovery -->
   <link rel="ai-catalog" href="/.well-known/ai-catalog.json" />
+  <link rel="alternate" type="application/json" href="/portfolio.json" title="Structured portfolio data (JSON)" />
+  <link rel="alternate" type="text/markdown" href="/cv.md" title="CV in Markdown" />
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM context" />
 
   <!-- ============================================================
        SECURITY
   ============================================================= -->
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-
-  <!-- ============================================================
-       STRUCTURED DATA (JSON-LD) — Person + WebSite
-  ============================================================= -->
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "Person",
-          "@id": "https://jhosep-ac.pages.dev/#person",
-          "name": "Jhosep Argomedo",
-          "url": "https://jhosep-ac.pages.dev/",
-          "image": "https://jhosep-ac.pages.dev/og-image-v2.jpg",
-          "jobTitle": "Estudiante de Ingeniería de Software | Desarrollador Full Stack",
-          "description": "Estudiante de Ingeniería de Software en la UPC (Perú), enfocado en desarrollo web y móvil, con capacidad de adaptación a nuevas tecnologías y herramientas.",
-          "alumniOf": {
-            "@type": "CollegeOrUniversity",
-            "name": "Universidad Peruana de Ciencias Aplicadas (UPC)"
-          },
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "PE"
-          },
-          "knowsAbout": [
-            "React", "Vue.js", "JavaScript", "TypeScript", "Node.js", "Flutter",
-            "HTML5", "CSS3", "Desarrollo Web", "Desarrollo Móvil",
-            "Cloud Computing", "DevOps", "Arquitectura de Software",
-            "Integración de APIs", "Inteligencia Artificial", "Automatización de procesos"
-          ],
-          "sameAs": [
-            "https://github.com/JhosepAC",
-            "https://linkedin.com/in/jhosep-ac/",
-            "https://x.com/jhosep__ac"
-          ]
-        },
-        {
-          "@type": "WebSite",
-          "@id": "https://jhosep-ac.pages.dev/#website",
-          "url": "https://jhosep-ac.pages.dev/",
-          "name": "Jhosep Argomedo — Portafolio",
-          "inLanguage": "es-PE",
-          "creator": { "@id": "https://jhosep-ac.pages.dev/#person" },
-          "publisher": { "@id": "https://jhosep-ac.pages.dev/#person" }
-        }
-      ]
-    }
-  </script>
 </head>
 <body>
 <div id="root"></div>

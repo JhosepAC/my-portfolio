@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Document, Page, pdfjs } from 'react-pdf';
 import 'react-pdf/dist/Page/AnnotationLayer.css';
 import 'react-pdf/dist/Page/TextLayer.css';
@@ -8,6 +9,7 @@ import pdfWorkerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 pdfjs.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
 
 const CertificatePdfViewer = ({ file }) => {
+    const { t } = useTranslation();
     const containerRef = useRef(null);
     const [numPages, setNumPages] = useState(null);
     const [containerWidth, setContainerWidth] = useState(0);
@@ -34,8 +36,8 @@ const CertificatePdfViewer = ({ file }) => {
             <Document
                 file={file}
                 onLoadSuccess={onDocumentLoadSuccess}
-                loading={<div className="pdf-loading">Cargando PDF...</div>}
-                error={<div className="pdf-error">No se pudo cargar el PDF. <a href={file} target="_blank" rel="noopener noreferrer">Abrir en nueva pestaña</a></div>}
+                loading={<div className="pdf-loading">{t('education.loading')}</div>}
+                error={<div className="pdf-error">{t('education.loadError')} <a href={file} target="_blank" rel="noopener noreferrer">{t('education.openInNewTab')}</a></div>}
             >
                 {Array.from(new Array(numPages || 0), (_, idx) => (
                     <Page
@@ -45,7 +47,7 @@ const CertificatePdfViewer = ({ file }) => {
                         renderTextLayer={false}
                         renderAnnotationLayer={false}
                         className="pdf-page"
-                        loading={<div className="pdf-page-loading">Cargando página {idx + 1}...</div>}
+                        loading={<div className="pdf-page-loading">{t('education.loadingPage', { page: idx + 1 })}</div>}
                     />
                 ))}
             </Document>

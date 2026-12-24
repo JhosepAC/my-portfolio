@@ -11,6 +11,7 @@ node_modules
 dist
 dist-ssr
 .taste-skill/
+.wrangler
 *.local
 
 # Editor directories and files

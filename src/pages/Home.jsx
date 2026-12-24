@@ -62,30 +62,31 @@ const Home = () => {
             <section id="home" className="hero-section" ref={heroRef}>
                 <m.div className="hero-content">
                     <m.div style={{y: titleY}}>
-                        <m.header
+                        <m.h1
                             className="hero-title"
-                            initial={{opacity: 0, y: 16}}
+                            initial={false}
                             animate={ready ? {opacity: 1, y: 0} : {}}
                             transition={{duration: 0.38, ease: EASE, delay: 0.05}}
                         >
                             <span className="title-line">{t('hero.greeting')}</span>
                             <span className="title-name">Jhosep Argomedo</span>
-                        </m.header>
+                        </m.h1>
                     </m.div>
 
                     <m.div
                         className="hero-subtitle"
-                        initial={{opacity: 0, y: 16}}
+                        initial={false}
                         animate={ready ? {opacity: 1, y: 0} : {}}
                         transition={{duration: 0.38, ease: EASE, delay: 0.11}}
                     >
                         <p className="subtitle-line">{highlightPhrases(t('hero.subtitle1'), i18n.language.startsWith('es') ? ['full-stack'] : ['Full-stack', 'full-stack'])}</p>
                         <p className="subtitle-line">{highlightPhrases(t('hero.subtitle2'), i18n.language.startsWith('es') ? ['web y móviles', 'agentes de IA'] : ['web and mobile', 'AI agents'])}</p>
+                        <p className="subtitle-line">{t('hero.subtitle3')}</p>
                     </m.div>
 
                     <m.div
                         className="hero-actions"
-                        initial={{opacity: 0, y: 16}}
+                        initial={false}
                         animate={ready ? {opacity: 1, y: 0} : {}}
                         transition={{duration: 0.38, ease: EASE, delay: 0.17}}
                     >
@@ -99,8 +100,8 @@ const Home = () => {
 
                             <MagneticButton>
                                 <a href="#projects" className="btn-secondary">
-                                    <Rocket size={18} className="btn-secondary-icon" />
-                                    {i18n.language.startsWith('es') ? 'Ver proyectos' : 'View projects'}
+                                    <Rocket size={18} className="btn-secondary-icon" aria-hidden="true" />
+                                    {t('hero.viewProjects')}
                                 </a>
                             </MagneticButton>
 
@@ -113,7 +114,7 @@ const Home = () => {
 
                 <m.div
                     className="hero-visual"
-                    initial={{opacity: 0, x: 18}}
+                    initial={false}
                     animate={ready ? {opacity: 1, x: 0} : {}}
                     transition={{duration: 0.42, ease: EASE, delay: 0.12}}
                 >
@@ -125,7 +126,7 @@ const Home = () => {
                 <m.a
                     href="#skills"
                     className="scroll-indicator"
-                    aria-label="Scroll down"
+                    aria-label={t('hero.scrollDown')}
                     style={{opacity: indicatorOpacity}}
                 >
                     <span>Scroll</span>

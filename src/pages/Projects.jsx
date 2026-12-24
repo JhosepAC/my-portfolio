@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight, LayoutGrid, Activity, ChartNoAxesCombined, Github, RefreshCw, Search, X, ChevronDown } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { usePageMetadata } from '../hooks/usePageMetadata';
+import { useLocale } from '../hooks/useLocale';
 import { useGitHub } from '../hooks/useGitHub';
 import { PROJECTS_DATA } from '../data/projectsData';
 import { GITHUB_PROFILE, relativeTime } from '../utils/github';
@@ -19,6 +19,7 @@ const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, ''
 
 export default function Projects() {
     const { t, i18n } = useTranslation();
+    const { lpath } = useLocale();
     const [params, setParams] = useSearchParams();
     const view = VIEWS.some(([key]) => key === params.get('view')) ? params.get('view') : 'all';
     const query = params.get('q') || '';
@@ -31,7 +32,6 @@ export default function Projects() {
     const language = i18n.resolvedLanguage || 'es';
     const title = t(`projectsPage.views.${view}`);
 
-    usePageMetadata({ title: `${title} | Jhosep Argomedo`, description: t(`projectsPage.subtitles.${view}`), language });
     useEffect(() => {
         const interval = setInterval(() => setNow(Date.now()), 30000);
         return () => clearInterval(interval);
@@ -70,7 +70,7 @@ export default function Projects() {
 
     return <section className="catalog-page" aria-labelledby="catalog-title">
         <nav className="catalog-topline" aria-label={t('projectsPage.back')}>
-            <Link to="/#projects" className="catalog-back"><ArrowLeft size={16} aria-hidden="true" />{t('projectsPage.back')}</Link>
+            <Link to={`${lpath('/')}#projects`} className="catalog-back"><ArrowLeft size={16} aria-hidden="true" />{t('projectsPage.back')}</Link>
             <span className="catalog-count">{t('projectsPage.count', { count: PROJECTS_DATA.length })}</span>
         </nav>
         <header className="catalog-header">
@@ -81,13 +81,13 @@ export default function Projects() {
             <aside className="catalog-sidebar">
                 <nav className="catalog-nav" aria-label={t('projectsPage.navigation')}>
                     {VIEWS.map(([key, icon]) => <Link key={key}
-                        to={{ pathname: '/proyectos', search: (() => { const next = new URLSearchParams(params); next.set('view', key); return `?${next}`; })() }}
+                        to={{ pathname: lpath('/proyectos'), search: (() => { const next = new URLSearchParams(params); next.set('view', key); return `?${next}`; })() }}
                         preventScrollReset aria-current={view === key ? 'page' : undefined}>
                         {icon}<span>{t(`projectsPage.views.${key}`)}</span>
                     </Link>)}
                 </nav>
                 <div className="catalog-github">
-                    <div className="catalog-github-heading"><Github size={18} aria-hidden="true" /><a href={GITHUB_PROFILE} target="_blank" rel="noreferrer">JhosepAC<ArrowUpRight size={14} aria-hidden="true" /></a></div>
+                    <div className="catalog-github-heading"><Github size={18} aria-hidden="true" /><a href={GITHUB_PROFILE} target="_blank" rel="noopener noreferrer">JhosepAC<ArrowUpRight size={14} aria-hidden="true" /></a></div>
                     <p>{t('projectsPage.publicActivity')}</p>
                     <span className="catalog-sync" role="status">{github.loading ? t('projectsPage.loading') : github.data ? t('projectsPage.updated', { time: relativeTime(github.data.updatedAt, language, now) }) : t('projectsPage.source')}</span>
                     <button type="button" className="catalog-refresh" onClick={() => github.refresh()} disabled={github.loading}><RefreshCw size={14} aria-hidden="true" />{t('projectsPage.refresh')}</button>
@@ -119,12 +119,12 @@ export default function Projects() {
                         <label className="catalog-sort"><span className="catalog-sr-only">{t('projectsPage.sort')}</span><select value={sort} onChange={event => updateParam('sort', event.target.value)}><option value="curated">{t('projectsPage.curated')}</option><option value="name">{t('projectsPage.alphabetical')}</option></select><ChevronDown size={14} aria-hidden="true" /></label>
                     </div>
                     {filtered.length ? <div className="catalog-grid">{filtered.map(project => <article key={project.id} className="catalog-project">
-                        <Link to={`/proyectos/${project.slug}`} className="catalog-project-image" aria-label={`${t('projectsPage.viewProject')}: ${project.name}`}>
+                        <Link to={lpath(`/proyectos/${project.slug}`)} className="catalog-project-image" aria-label={`${t('projectsPage.viewProject')}: ${project.name}`}>
                             <img src={project.image} srcSet={[project.imageSmaller && `${project.imageSmaller} 360w`, project.imageSmall && `${project.imageSmall} 480w`, `${project.image} ${project.imageWidth}w`].filter(Boolean).join(', ')} sizes="(max-width: 650px) calc(100vw - 40px), (max-width: 1100px) calc((100vw - 80px) / 2), (max-width: 1440px) calc((100vw - 384px) / 2), 528px" width={project.imageWidth} height={project.imageHeight} alt={t('caseStudy.previewAlt', { name: project.name })} loading="lazy" decoding="async" />
                         </Link>
                         <div className="catalog-project-body">
                             <div className="catalog-project-context"><span>{t(`projectsPage.categories.${project.category}`)}</span><ProjectStatus status={project.statusKey} text={t(`caseStudy.status.${project.statusKey}`)} /></div>
-                            <h2><Link to={`/proyectos/${project.slug}`}>{project.name}<ArrowUpRight size={18} aria-hidden="true" /></Link></h2>
+                            <h2><Link to={lpath(`/proyectos/${project.slug}`)}>{project.name}<ArrowUpRight size={18} aria-hidden="true" /></Link></h2>
                             <p>{t(`projects.items.${project.labelTranslate}.description`)}</p>
                             <ul className="catalog-project-tech" aria-label={t('projectsPage.technologies')}>{project.technologies.slice(0, 4).map(tech => <li key={tech.name}><TechnologyLabel name={tech.name} /></li>)}{project.technologies.length > 4 && <li title={project.technologies.slice(4).map(tech => tech.name).join(', ')}>+{project.technologies.length - 4}</li>}</ul>
                         </div>

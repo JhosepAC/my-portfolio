@@ -2,6 +2,10 @@
   "loader": {
     "message": "CARGANDO RECURSOS..."
   },
+  "a11y": {
+    "skipToContent": "Saltar al contenido principal",
+    "downloadCv": "Descargar hoja de vida"
+  },
   "nav": {
     "home": "Inicio",
     "skills": "Habilidades",
@@ -10,17 +14,26 @@
     "experience": "Experiencia",
     "contact-me": "Contáctame",
     "availabilityBanner": "Disponible para prácticas pre-profesionales, roles Junior y Freelance",
-    "availabilityAction": "Hablemos"
+    "availabilityAction": "Hablemos",
+    "themeToLight": "Cambiar a tema claro",
+    "themeToDark": "Cambiar a tema oscuro",
+    "switchLanguage": "Cambiar idioma a {{language}}",
+    "menuOpen": "Abrir menú de navegación",
+    "menuClose": "Cerrar menú de navegación"
   },
   "hero": {
     "status": "Disponible para oportunidades",
     "greeting": "Mi nombre es",
     "subtitle1": "Desarrollador full-stack que transforma ideas en soluciones reales.",
-    "subtitle2": "Creo aplicaciones web y móviles e integro agentes de IA para llevar proyectos más allá del código."
+    "subtitle2": "Creo aplicaciones web y móviles e integro agentes de IA para llevar proyectos más allá del código.",
+    "subtitle3": "Estudiante de Ingeniería de Software en UPC (Perú). Construyo aplicaciones web, móviles y de escritorio con React, Next.js, Node.js, Python y Flutter.",
+    "viewProjects": "Ver proyectos",
+    "scrollDown": "Scroll: desplázate a habilidades"
   },
   "skills": {
     "title": "Habilidades",
     "subtitle": "Tecnologías y herramientas que domino para construir soluciones completas",
+    "filterLabel": "Filtrar habilidades",
     "filters": {
       "all": "Todos",
       "languages": "Lenguajes",
@@ -214,6 +227,9 @@
     "archiveDescription": "Cursos y programas completados.",
     "areas": { "security": "Seguridad", "data": "Datos", "agile": "Trabajo ágil" },
     "close": "Cerrar certificado",
+    "expand": "Expandir información",
+    "collapse": "Contraer información",
+    "openInNewTab": "Abrir en nueva pestaña",
     "openPdf": "Abrir PDF",
     "download": "Descargar PDF",
     "loading": "Cargando certificado…",
@@ -396,11 +412,15 @@
       "errors": {
         "nameRequired": "El nombre es requerido",
         "nameMin": "El nombre debe tener al menos 2 caracteres",
+        "nameMax": "El nombre no puede superar los 100 caracteres",
         "emailRequired": "El correo electrónico es requerido",
         "emailInvalid": "Por favor, ingresa un correo válido",
+        "emailMax": "El correo electrónico no puede superar los 254 caracteres",
         "subjectRequired": "El asunto es requerido",
+        "subjectMax": "El asunto no puede superar los 150 caracteres",
         "messageRequired": "El mensaje es requerido",
-        "messageMin": "El mensaje debe tener al menos 10 caracteres"
+        "messageMin": "El mensaje debe tener al menos 10 caracteres",
+        "messageMax": "El mensaje no puede superar los 5000 caracteres"
       },
       "validationSummary": "Revisa los campos marcados para enviar el mensaje."
     },

@@ -4,11 +4,12 @@ export const VIEWPORT_ONCE = { once: true, amount: 0.15 };
 export const MOTION = { enter: 0.34, exit: 0.16, feedback: 0.15, stagger: 0.055 };
 
 // Bounded staggering keeps long lists responsive, including after filtering.
-export function reveal(reduced, { axis = 'y', distance = 16, delay = 0, amount = 0.15 } = {}) {
+export function reveal(reduced, { axis = 'y', delay = 0 } = {}) {
+    // Content must be visible in the prerendered HTML (no inline opacity: 0).
+    // Hover/tap and modal transitions remain; scroll-entrance hiding is disabled.
     return {
-        initial: reduced ? false : { opacity: 0, [axis]: distance },
-        whileInView: { opacity: 1, [axis]: 0 },
-        viewport: { once: true, amount },
+        initial: false,
+        animate: { opacity: 1, [axis]: 0 },
         transition: { duration: reduced ? 0 : MOTION.enter, ease: EASE, delay: reduced ? 0 : Math.min(delay, 0.18) },
     };
 }

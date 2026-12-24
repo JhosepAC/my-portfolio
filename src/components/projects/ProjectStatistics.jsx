@@ -43,7 +43,7 @@ function ContributionCalendar({ calendar, period, setPeriod, year }) {
                     </div>
                 </div>
             </div>
-            <div className="catalog-heatmap-footer"><a href="https://github.com/grubersjoe/github-contributions-api" target="_blank" rel="noreferrer">{t('projectsPage.contributionSource')}</a><span>{t('projectsPage.less')}{[0, 1, 2, 3, 4].map(level => <i key={level} className={`catalog-heatmap-cell level-${level}`} aria-hidden="true" />)}{t('projectsPage.more')}</span></div>
+            <div className="catalog-heatmap-footer"><a href="https://github.com/grubersjoe/github-contributions-api" target="_blank" rel="noopener noreferrer">{t('projectsPage.contributionSource')}</a><span>{t('projectsPage.less')}{[0, 1, 2, 3, 4].map(level => <i key={level} className={`catalog-heatmap-cell level-${level}`} aria-hidden="true" />)}{t('projectsPage.more')}</span></div>
         </> : <div className="catalog-loading" role="status">{t('projectsPage.loading')}</div>}
     </section>;
 }
@@ -125,6 +125,6 @@ export default function ProjectStatistics({ data, loading }) {
             <div><dt><Star size={15} aria-hidden="true" />{t('projectsPage.stars')}</dt><dd>{number(data ? own.reduce((sum, repo) => sum + repo.stargazers_count, 0) : null)}<small>{t('projectsPage.originalRepos')}</small></dd></div>
             <div><dt><GitFork size={15} aria-hidden="true" />{t('projectsPage.forks')}</dt><dd>{number(data ? own.reduce((sum, repo) => sum + repo.forks_count, 0) : null)}<small>{t('projectsPage.originalRepos')}</small></dd></div>
         </dl>
-        <a className="catalog-profile-link" href={GITHUB_PROFILE} target="_blank" rel="noreferrer"><Github size={16} aria-hidden="true" />{t('projectsPage.githubProfile')}</a>
+        <a className="catalog-profile-link" href={GITHUB_PROFILE} target="_blank" rel="noopener noreferrer"><Github size={16} aria-hidden="true" />{t('projectsPage.githubProfile')}</a>
     </div>;
 }
