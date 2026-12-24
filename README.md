@@ -4,7 +4,7 @@
 
 [![Live Demo](https://img.shields.io/badge/Demo-Live_Preview-blue?style=for-the-badge&logo=cloudflare)](https://jhosep-ac.pages.dev/)
 [![React](https://img.shields.io/badge/React-19.2-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
-[![Vite](https://img.shields.io/badge/Vite-7.2-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
+[![Vite](https://img.shields.io/badge/Vite-7.3-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
 [![Motion](https://img.shields.io/badge/Motion-Framer_Motion-F08?style=for-the-badge&logo=framer&logoColor=white)](https://motion.dev/)
 [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 
@@ -24,7 +24,7 @@ Portafolio profesional de **Jhosep Argomedo**, estudiante de Ingeniería de Soft
 
 ## ✨ Características Principales
 
-- 🌐 **Internacionalización (i18n)**: Soporte completo en Español e Inglés con detección automática del navegador (`i18next`).
+- 🌐 **Internacionalización (i18n)**: Soporte completo en Español (predeterminado) e Inglés (`/en`) determinado por la URL, con rutas prerenderizadas y metadatos `canonical`/`hreflang` recíprocos (`i18next`).
 - 🌗 **Modo Oscuro / Claro**: Selector de temas dinámico con persistencia en `localStorage` y soporte para preferencias del sistema.
 - 🎨 **Animaciones Fluidas & Microinteracciones**: Desarrollado con `Motion` (Framer Motion) optimizado mediante `LazyMotion`, botones magnéticos y transiciones de scroll.
 - 🌌 **Fondo Interactivo WebGL**: Partículas y grilla interactiva renderizadas con alto rendimiento utilizando `OGL`.
@@ -40,7 +40,7 @@ Portafolio profesional de **Jhosep Argomedo**, estudiante de Ingeniería de Soft
 ### Frontend Core
 - **[React 19](https://react.dev/)**: Biblioteca principal de interfaz de usuario.
 - **[Vite 7](https://vite.dev/)**: Entorno de desarrollo y empaquetador ultrarrápido.
-- **[React Router v7](https://reactrouter.com/)**: Enrutamiento declarativo para SPAs.
+- **[React Router v7](https://reactrouter.com/)**: Enrutamiento declarativo; las rutas públicas se prerenderizan como HTML estático y se hidratan en el cliente.
 
 ### Estilos y Animaciones
 - **[Motion](https://motion.dev/)**: Animaciones y transiciones avanzadas.
@@ -90,7 +90,7 @@ my_portfolio/
 Sigue estos pasos para clonar y ejecutar el proyecto en tu entorno local:
 
 ### Prerrequisitos
-- **Node.js** (versión 18 o superior recomendada)
+- **Node.js** (20.19+ o 22.12+; recomendado 24, requisito de Vite 7)
 - **npm** o gestor de paquetes de tu preferencia (yarn, pnpm)
 
 ### Pasos
@@ -112,29 +112,50 @@ Sigue estos pasos para clonar y ejecutar el proyecto en tu entorno local:
    ```
    Abre [http://localhost:5173](http://localhost:5173) en tu navegador para ver el resultado.
 
-4. **Compilar para producción:**
+4. **Compilar para producción (cliente + SSR + prerender):**
    ```bash
    npm run build
    ```
 
-5. **Previsualizar la compilación de producción:**
+5. **Validar SEO, lint, pruebas y dependencias:**
+   ```bash
+   npm run validate:seo
+   npm run lint
+   npm test
+   npm audit
+   ```
+
+6. **Previsualizar la compilación de producción:**
    ```bash
    npm run preview
    ```
+   `vite preview` sirve el build, pero no emula las rutas limpias, `_redirects`, `_headers` ni el `404.html` de Cloudflare Pages. Para validar el comportamiento final usa Cloudflare Pages o un servidor compatible (por ejemplo, Wrangler).
 
 ---
 
-## Analítica con Microsoft Clarity
+## SEO, prerenderizado y despliegue
 
-El portafolio integra [`@microsoft/clarity`](https://www.npmjs.com/package/@microsoft/clarity)
-con el ID de proyecto `zg7b13vti7`. Se inicializa una sola vez en `src/main.jsx`,
-fuera del ciclo de renderizado de React y únicamente en compilaciones de producción
-(`import.meta.env.PROD`). No requiere variables de entorno adicionales.
+- `npm run build` genera 22 rutas públicas prerenderizadas (Español e Inglés), `404.html`, `sitemap.xml`, 64 reglas en `_redirects` sin catch-all SPA, imágenes Open Graph 1200×630, `portfolio.json` y el manifiesto de build.
+- **Para revisores con IA:** `/portfolio.json` expone el perfil, las 22 rutas localizadas y los 9 proyectos con estados, tecnologías, enlaces validados, URLs canónicas y contenido bilingüe de cada caso de estudio; se genera desde las mismas fuentes que las páginas HTML. Todas las páginas declaran enlaces de descubrimiento hacia `/portfolio.json`, `/cv.md`, `/llms.txt` y `/.well-known/ai-catalog.json` (4 entradas).
+- **Seguridad:** CSP con `script-src-attr 'none'` y sin `unsafe-inline`/`unsafe-eval` en `script-src`; la carga de fuentes se activa mediante `public/font-loader.js`; los enlaces externos usan `rel="noopener noreferrer"` y las URLs de GitHub se validan con `isGitHubUrl`.
+- Arquitectura, reglas de mantenimiento y checklist de despliegue: [`SEO_MAINTENANCE_GUIDE.md`](./SEO_MAINTENANCE_GUIDE.md) y [`SEO_IMPLEMENTATION_REPORT.md`](./SEO_IMPLEMENTATION_REPORT.md).
+- El despliegue en Cloudflare Pages usa `npm run build` como comando de build y `dist` como directorio de salida.
 
-Para comprobar la integración, ejecuta `npm run build` y `npm run preview`.
-En las herramientas de desarrollo del navegador, verifica en la pestaña Network
-la carga de `https://www.clarity.ms/tag/zg7b13vti7` y revisa las visitas en el panel
-del proyecto de Microsoft Clarity. `npm run dev` no carga el seguimiento.
+---
+
+## Analítica, formulario y variables de entorno
+
+El seguimiento es opcional y se configura mediante variables de entorno de Vite (ver `.env.example`; no subas `.env`):
+
+- `VITE_FORMSPREE_ENDPOINT`: endpoint público del formulario de contacto (Formspree). En producción debe configurarse en las variables de entorno de Cloudflare Pages.
+- `VITE_GA4_ID`: ID de medición de Google Analytics 4 (`G-XXXXXXXXXX`). Si está vacío, GA4 no se carga.
+- `VITE_CLARITY_ID`: ID de proyecto de Microsoft Clarity; si no se define, usa el ID existente del portafolio (`zg7b13vti7`).
+
+La lógica vive en `src/utils/analytics.js` y se inicializa una sola vez desde `src/main.jsx`, fuera del render de React, únicamente en compilaciones de producción (`import.meta.env.PROD`) y respetando Do Not Track / Global Privacy Control. No se cargan scripts durante el SSR ni en `npm run dev`.
+
+El formulario de contacto incluye un campo trampa oculto (`_gotcha`) que descarta envíos automáticos sin hacer la petición y límites de longitud validados en ambos idiomas (nombre 100, correo 254, asunto 150, mensaje 5000 caracteres). Estas medidas son del lado del cliente; el filtrado antispam del lado del servidor corresponde a Formspree.
+
+Para comprobar la integración localmente, ejecuta `npm run build` y `npm run preview` (o sirve `dist/` con un servidor compatible con Cloudflare Pages). Verifica en la pestaña Network del navegador la carga de `https://www.clarity.ms/tag/zg7b13vti7` (y `gtag/js` si configuraste `VITE_GA4_ID`) y revisa las visitas en los paneles correspondientes. No envíes el formulario real sin autorización del propietario.
 
 ---
 
