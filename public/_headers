@@ -1,3 +1,21 @@
+# Content-Security-Policy notes:
+# - Scripts are external only ("self" + analytics vendors); inline scripts and
+#   inline event handler attributes are blocked by script-src / script-src-attr.
+# - Inline styles are required by Motion animations and React style props.
+# - Microsoft Clarity, GA4, Google Fonts, Formspree, GitHub APIs and the
+#   pdf.js blob worker are explicitly allowed.
+# - Update this policy if a new third-party origin is added.
+# Cloudflare Pages `_headers` comments must start with `#` (not C-style blocks).
+/*
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self' https://formspree.io; script-src 'self' https://www.googletagmanager.com https://www.clarity.ms https://scripts.clarity.ms; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.clarity.ms https://c.bing.com https://*.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://api.github.com https://github-contributions-api.jogruber.de https://formspree.io https://*.clarity.ms https://c.bing.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src 'self' blob:; worker-src 'self' blob:; media-src 'self' blob:; manifest-src 'self'; upgrade-insecure-requests
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-XSS-Protection: 0
+
 /.well-known/ai-catalog.json
   Content-Type: application/json; charset=utf-8
   Access-Control-Allow-Origin: *
@@ -5,16 +23,61 @@
 
 /cv.md
   Content-Type: text/markdown; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600
+
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600
+
+/portfolio.json
+  Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600
+
+/theme-init.js
+  Cache-Control: public, max-age=3600
+
+/font-loader.js
+  Cache-Control: public, max-age=3600
+
+/robots.txt
+  Cache-Control: public, max-age=3600
+
+/sitemap.xml
+  Content-Type: application/xml; charset=utf-8
   Cache-Control: public, max-age=3600
 
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
+/og-image-v2.jpg
+  Cache-Control: public, max-age=604800
+
+/og/projects/*
+  Cache-Control: public, max-age=604800
+
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
 
-*.svg
-  Cache-Control: public, max-age=31536000, immutable
+/favicon.svg
+  Cache-Control: public, max-age=604800
 
-*.pdf
-  Cache-Control: public, max-age=31536000, immutable
+/jhosepac-logo.svg
+  Cache-Control: public, max-age=604800
+
+/favicon-96x96.png
+  Cache-Control: public, max-age=604800
+
+/web-app-manifest-192x192.png
+  Cache-Control: public, max-age=604800
+
+/web-app-manifest-512x512.png
+  Cache-Control: public, max-age=604800
+
+/apple-touch-icon.png
+  Cache-Control: public, max-age=604800
+
+/favicon.ico
+  Cache-Control: public, max-age=604800

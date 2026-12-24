@@ -12,30 +12,60 @@
       "displayName": "Jhosep Argomedo portfolio context",
       "type": "text/markdown",
       "url": "https://jhosep-ac.pages.dev/llms.txt",
-      "description": "Structured profile, experience, projects, skills and contact information for AI assistants.",
-      "tags": ["portfolio", "profile", "developer", "full-stack"],
+      "description": "Structured bilingual profile, experience, all nine project case studies, skills, routes and contact information for AI assistants.",
+      "tags": ["portfolio", "profile", "developer", "full-stack", "bilingual"],
       "representativeQueries": [
         "Who is Jhosep Argomedo?",
         "What projects has Jhosep Argomedo built?",
-        "What technologies does Jhosep Argomedo work with?"
+        "What technologies does Jhosep Argomedo work with?",
+        "What is Jhosep Argomedo's English portfolio?"
+      ],
+      "version": "1.2.0",
+      "updatedAt": "2026-12-24T00:00:00.000Z"
+    },
+    {
+      "identifier": "urn:air:jhosep-ac.pages.dev:knowledge:portfolio-json",
+      "displayName": "Jhosep Argomedo structured portfolio JSON",
+      "type": "application/json",
+      "url": "https://jhosep-ac.pages.dev/portfolio.json",
+      "description": "Machine-readable bilingual portfolio with profile, canonical routes, all nine projects, verified links, statuses, technologies and full case-study content for AI reviewers and agents.",
+      "tags": ["portfolio", "json", "projects", "case-studies", "bilingual", "structured-data"],
+      "representativeQueries": [
+        "List Jhosep Argomedo's projects with links and technologies",
+        "Which Jhosep Argomedo projects are in production?",
+        "Give me structured data about Jhosep Argomedo's portfolio"
       ],
       "version": "1.0.0",
-      "updatedAt": "2026-11-10T00:00:00.000Z"
+      "updatedAt": "2026-12-24T00:00:00.000Z"
     },
     {
       "identifier": "urn:air:jhosep-ac.pages.dev:knowledge:cv",
       "displayName": "Jhosep Argomedo CV",
       "type": "text/markdown",
       "url": "https://jhosep-ac.pages.dev/cv.md",
-      "description": "Full résumé in Markdown with experience, education, skills and featured projects.",
+      "description": "Résumé in Markdown with profile, work experience, technical skills, selected projects, education and certifications.",
       "tags": ["cv", "resume", "experience", "education"],
       "representativeQueries": [
         "Show me Jhosep Argomedo's CV",
         "What is Jhosep Argomedo's work experience?",
         "Where did Jhosep Argomedo study?"
       ],
+      "version": "1.1.0",
+      "updatedAt": "2026-12-24T00:00:00.000Z"
+    },
+    {
+      "identifier": "urn:air:jhosep-ac.pages.dev:knowledge:sitemap",
+      "displayName": "Jhosep Argomedo portfolio sitemap",
+      "type": "application/xml",
+      "url": "https://jhosep-ac.pages.dev/sitemap.xml",
+      "description": "XML sitemap listing all 22 prerendered Spanish and English portfolio URLs with lastmod dates and hreflang alternates.",
+      "tags": ["sitemap", "routes", "seo", "bilingual"],
+      "representativeQueries": [
+        "What pages are on Jhosep Argomedo's portfolio?",
+        "Where are Jhosep Argomedo's project case studies?"
+      ],
       "version": "1.0.0",
-      "updatedAt": "2026-11-10T00:00:00.000Z"
+      "updatedAt": "2026-12-24T00:00:00.000Z"
     }
   ]
 }
