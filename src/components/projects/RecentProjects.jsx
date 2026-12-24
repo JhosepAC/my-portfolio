@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { ArrowUpRight, ChevronDown, GitCommitHorizontal, GitBranch, Star, GitFork, CircleDot, Activity } from 'lucide-react';
 import { fetchRepositoryActivity, hasFreshPush, relativeTime } from '../../utils/github';
 import { parseCommit, recentRepositories } from '../../utils/githubStats';
+import { isGitHubUrl } from '../../utils/projectUrls';
 import TechnologyLabel from './TechnologyLabel';
 
 function CommitList({ repo, now, limit = 5 }) {
@@ -26,9 +27,11 @@ function CommitList({ repo, now, limit = 5 }) {
     return <div className="catalog-commit-list">
         {commits.length ? <ul>{commits.slice(0, limit).map(commit => {
             const parsed = parseCommit(commit.commit.message);
+            const commitUrl = isGitHubUrl(commit.html_url) ? commit.html_url : null;
+            const content = <><span className={`catalog-commit-prefix commit-${parsed.group}`}>{parsed.prefix}</span>{parsed.text}</>;
             return <li key={commit.sha}>
                 <code>{commit.sha.slice(0, 7)}</code>
-                <div><a href={commit.html_url} target="_blank" rel="noreferrer"><span className={`catalog-commit-prefix commit-${parsed.group}`}>{parsed.prefix}</span>{parsed.text}</a><span className="catalog-commit-author">{commit.commit.author?.name} · {relativeTime(commit.commit.author?.date || commit.commit.committer.date, i18n.resolvedLanguage, now)}</span></div>
+                <div>{commitUrl ? <a href={commitUrl} target="_blank" rel="noopener noreferrer">{content}</a> : <span>{content}</span>}<span className="catalog-commit-author">{commit.commit.author?.name} · {relativeTime(commit.commit.author?.date || commit.commit.committer.date, i18n.resolvedLanguage, now)}</span></div>
                 <time dateTime={commit.commit.author?.date || commit.commit.committer.date}>{relativeTime(commit.commit.author?.date || commit.commit.committer.date, i18n.resolvedLanguage, now)}</time>
             </li>;
         })}</ul> : <p>{t('projectsPage.noCommits')}</p>}
@@ -40,9 +43,10 @@ function Repository({ repo, now, lead = false }) {
     const { t, i18n } = useTranslation();
     const [expanded, setExpanded] = useState(lead);
     const fresh = hasFreshPush(repo, now);
+    const repoUrl = isGitHubUrl(repo.html_url) ? repo.html_url : null;
     return <article className={`catalog-repo ${lead ? 'catalog-repo-lead' : 'catalog-repo-compact'} ${fresh ? 'is-fresh' : ''}`}>
         <div className="catalog-repo-heading">
-            <div className="catalog-repo-identity"><h3><a href={repo.html_url} target="_blank" rel="noreferrer">{repo.name}</a></h3><span className="catalog-branch"><GitBranch size={13} aria-hidden="true" />{repo.default_branch}</span></div>
+            <div className="catalog-repo-identity"><h3>{repoUrl ? <a href={repoUrl} target="_blank" rel="noopener noreferrer">{repo.name}</a> : repo.name}</h3><span className="catalog-branch"><GitBranch size={13} aria-hidden="true" />{repo.default_branch}</span></div>
             <time className={`catalog-push-time ${fresh ? 'is-fresh' : ''}`} dateTime={repo.pushed_at} title={new Date(repo.pushed_at).toLocaleString(i18n.resolvedLanguage)}>{t('projectsPage.pushed', { time: relativeTime(repo.pushed_at, i18n.resolvedLanguage, now) })}</time>
         </div>
         {repo.description && <p className="catalog-repo-description">{repo.description}</p>}
@@ -54,7 +58,7 @@ function Repository({ repo, now, lead = false }) {
             <button type="button" className="catalog-commits-toggle" aria-expanded={expanded} aria-controls={`commits-${repo.id}`} onClick={() => setExpanded(value => !value)}><GitCommitHorizontal size={15} aria-hidden="true" />{t(`projectsPage.${expanded ? 'hideCommits' : 'commits'}`)}<ChevronDown size={14} aria-hidden="true" /></button>
         </div>
         <div id={`commits-${repo.id}`} hidden={!expanded}>{expanded && <CommitList repo={repo.name} now={now} limit={lead ? 3 : 5} />}</div>
-        {expanded && <a className="catalog-repo-link" href={repo.html_url} target="_blank" rel="noreferrer">{t('projectsPage.viewRepository')}<ArrowUpRight size={14} aria-hidden="true" /></a>}
+        {expanded && repoUrl && <a className="catalog-repo-link" href={repoUrl} target="_blank" rel="noopener noreferrer">{t('projectsPage.viewRepository')}<ArrowUpRight size={14} aria-hidden="true" /></a>}
     </article>;
 }
 

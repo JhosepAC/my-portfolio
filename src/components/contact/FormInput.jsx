@@ -11,7 +11,7 @@ const AUTOCOMPLETE_MAP = {
 };
 
 const FormInput = ({
-                       name, type = 'text', label, value, onChange, error, required = false, icon
+                       name, type = 'text', label, value, onChange, error, required = false, icon, maxLength
                    }) => {
     const [isFocused, setIsFocused] = useState(false);
 
@@ -40,6 +40,7 @@ const FormInput = ({
                     aria-describedby={error ? `${name}-error` : undefined}
                     spellCheck={type === 'email' ? false : undefined}
                     autoComplete={AUTOCOMPLETE_MAP[name] || 'off'}
+                    maxLength={maxLength}
                 />
 
                 <div className="form-input-border"></div>
@@ -60,7 +61,8 @@ FormInput.propTypes = {
     onChange: PropTypes.func.isRequired,
     error: PropTypes.string,
     required: PropTypes.bool,
-    icon: PropTypes.node
+    icon: PropTypes.node,
+    maxLength: PropTypes.number
 };
 
 export default memo(FormInput);

@@ -4,7 +4,7 @@ import {FORM_ICONS} from "../../utils/Icons.jsx";
 import './FormTextarea.css';
 
 const FormTextarea = ({
-                          name, label, value, onChange, error, required = false, rows = 4, icon
+                          name, label, value, onChange, error, required = false, rows = 4, icon, maxLength
                       }) => {
     const [isFocused, setIsFocused] = useState(false);
 
@@ -31,6 +31,7 @@ const FormTextarea = ({
                     aria-invalid={error ? true : undefined}
                     aria-describedby={error ? `${name}-error` : undefined}
                     rows={rows}
+                    maxLength={maxLength}
                 />
 
                 <div className="form-textarea-border"></div>
@@ -51,7 +52,8 @@ FormTextarea.propTypes = {
     error: PropTypes.string,
     required: PropTypes.bool,
     rows: PropTypes.number,
-    icon: PropTypes.node
+    icon: PropTypes.node,
+    maxLength: PropTypes.number
 };
 
 export default memo(FormTextarea);

@@ -58,6 +58,16 @@
     color: var(--ink);
 }
 
+.form-honeypot {
+    position: absolute;
+    left: -10000px;
+    top: auto;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    pointer-events: none;
+}
+
 .form-submit-btn {
     display: flex;
     align-items: center;

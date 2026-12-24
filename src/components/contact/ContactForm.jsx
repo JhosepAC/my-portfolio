@@ -6,13 +6,21 @@ import FormTextarea from './FormTextarea';
 import {CONTACT_CONFIG} from "../../utils/constants.js";
 import {FORM_ICONS} from "../../utils/Icons.jsx";
 import {EASE} from '../../utils/motionVariants';
+import {trackEvent} from '../../utils/analytics';
 import './ContactForm.css';
+
+const FIELD_LIMITS = {
+    name: 100,
+    email: 254,
+    subject: 150,
+    message: 5000,
+};
 
 const ContactForm = ({isSubmitting, setIsSubmitting}) => {
     const {t} = useTranslation();
     const formRef = useRef(null);
     const [formData, setFormData] = useState({
-        name: '', email: '', subject: '', message: ''
+        name: '', email: '', subject: '', message: '', _gotcha: ''
     });
     const [errors, setErrors] = useState({});
     const [submitStatus, setSubmitStatus] = useState(null);
@@ -25,23 +33,31 @@ const ContactForm = ({isSubmitting, setIsSubmitting}) => {
             newErrors.name = t('contact.form.errors.nameRequired');
         } else if (name.trim().length < 2) {
             newErrors.name = t('contact.form.errors.nameMin');
+        } else if (name.trim().length > FIELD_LIMITS.name) {
+            newErrors.name = t('contact.form.errors.nameMax');
         }
 
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         if (!email.trim()) {
             newErrors.email = t('contact.form.errors.emailRequired');
-        } else if (!emailRegex.test(email)) {
+        } else if (email.trim().length > FIELD_LIMITS.email) {
+            newErrors.email = t('contact.form.errors.emailMax');
+        } else if (!emailRegex.test(email.trim())) {
             newErrors.email = t('contact.form.errors.emailInvalid');
         }
 
         if (!subject.trim()) {
             newErrors.subject = t('contact.form.errors.subjectRequired');
+        } else if (subject.trim().length > FIELD_LIMITS.subject) {
+            newErrors.subject = t('contact.form.errors.subjectMax');
         }
 
         if (!message.trim()) {
             newErrors.message = t('contact.form.errors.messageRequired');
         } else if (message.trim().length < 10) {
             newErrors.message = t('contact.form.errors.messageMin');
+        } else if (message.trim().length > FIELD_LIMITS.message) {
+            newErrors.message = t('contact.form.errors.messageMax');
         }
 
         setErrors(newErrors);
@@ -69,6 +85,19 @@ const ContactForm = ({isSubmitting, setIsSubmitting}) => {
             return;
         }
 
+        // Honeypot: bots that fill the hidden field get a silent success and no request is sent.
+        if (formData._gotcha.trim()) {
+            setSubmitStatus('success');
+            setFormData({name: '', email: '', subject: '', message: '', _gotcha: ''});
+            return;
+        }
+
+        if (!CONTACT_CONFIG.FORMSPREE_ENDPOINT) {
+            setSubmitStatus('error');
+            trackEvent('contact_submit', {status: 'error', reason: 'not_configured'});
+            return;
+        }
+
         setIsSubmitting(true);
         setSubmitStatus(null);
 
@@ -79,12 +108,15 @@ const ContactForm = ({isSubmitting, setIsSubmitting}) => {
 
             if (response.ok) {
                 setSubmitStatus('success');
-                setFormData({name: '', email: '', subject: '', message: ''});
+                setFormData({name: '', email: '', subject: '', message: '', _gotcha: ''});
+                trackEvent('contact_submit', {status: 'success'});
             } else {
                 setSubmitStatus('error');
+                trackEvent('contact_submit', {status: 'error'});
             }
         } catch {
             setSubmitStatus('error');
+            trackEvent('contact_submit', {status: 'error'});
         } finally {
             setIsSubmitting(false);
         }
@@ -92,10 +124,8 @@ const ContactForm = ({isSubmitting, setIsSubmitting}) => {
 
     return (<m.div
         className="contact-form-wrapper"
-        initial={{opacity: 0, x: 12}}
-        whileInView={{opacity: 1, x: 0}}
-        viewport={{once: true, amount: 0.2}}
-        transition={{duration: 0.34, ease: EASE}}
+        initial={false}
+        animate={{opacity: 1, x: 0}}
     >
         <div className="contact-form-header">
             <h3 className="contact-form-title" id="contact-form-title">{t('contact.form.title')}</h3>
@@ -106,6 +136,18 @@ const ContactForm = ({isSubmitting, setIsSubmitting}) => {
             <span className="contact-sr-only" role="status" aria-live="polite" aria-atomic="true">
                 {Object.values(errors).some(Boolean) ? t('contact.form.validationSummary') : submitStatus ? t(`contact.form.${submitStatus}`) : ''}
             </span>
+            <div className="form-honeypot" aria-hidden="true">
+                <label htmlFor="contact-gotcha">Leave this field empty</label>
+                <input
+                    id="contact-gotcha"
+                    name="_gotcha"
+                    type="text"
+                    value={formData._gotcha}
+                    onChange={handleChange}
+                    tabIndex={-1}
+                    autoComplete="off"
+                />
+            </div>
             <div className="form-row">
                 <FormInput
                     name="name"
@@ -116,6 +158,7 @@ const ContactForm = ({isSubmitting, setIsSubmitting}) => {
                     error={errors.name}
                     required
                     icon={FORM_ICONS.USER}
+                    maxLength={FIELD_LIMITS.name}
                 />
 
                 <FormInput
@@ -127,6 +170,7 @@ const ContactForm = ({isSubmitting, setIsSubmitting}) => {
                     error={errors.email}
                     required
                     icon={FORM_ICONS.EMAIL}
+                    maxLength={FIELD_LIMITS.email}
                 />
             </div>
 
@@ -139,6 +183,7 @@ const ContactForm = ({isSubmitting, setIsSubmitting}) => {
                 error={errors.subject}
                 required
                 icon={FORM_ICONS.SUBJECT}
+                maxLength={FIELD_LIMITS.subject}
             />
 
             <FormTextarea
@@ -150,6 +195,7 @@ const ContactForm = ({isSubmitting, setIsSubmitting}) => {
                 required
                 rows={6}
                 icon={FORM_ICONS.MESSAGE}
+                maxLength={FIELD_LIMITS.message}
             />
 
             <AnimatePresence mode="wait">
